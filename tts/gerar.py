@@ -7,7 +7,7 @@
 import json, base64, subprocess, urllib.request, os, sys, io, wave, zipfile, time, concurrent.futures as cf
 import lameenc
 PROJ = sys.argv[1] if len(sys.argv) > 1 else "eduminicertificados"
-LIMITE = int(sys.argv[2]) if len(sys.argv) > 2 else 0          # 0 = tudo
+LIMITE = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else 0          # 0 = tudo
 RAW = "https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/"
 def baixa(c):
     return json.load(urllib.request.urlopen(RAW + c + "?t=" + str(int(time.time()))))
