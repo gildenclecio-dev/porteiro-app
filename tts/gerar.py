@@ -2,8 +2,8 @@
 # Roda no Cloud Shell (a rede do ambiente do Claude não chega no Google):
 #   curl -sL https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/tts/g.sh | bash
 # Lê tts/roteiro.json (gerado pelo build), pula o que já está em audio/indice.json,
-# grava cada frase (WAV 24 kHz), junta com uma pausa curta, converte para MP3 e anota
-# o início de cada frase (para a legenda). Saída: ~/audios.zip (audio/<ah>.mp3 + audio/novos.json).
+# grava o texto inteiro (WAV 24 kHz), acha o início de cada frase pelas pausas (para a legenda)
+# e converte para MP3. Saída: ~/audios.zip (audio/<ah>.mp3 + audio/novos.json).
 import json, base64, subprocess, urllib.request, os, sys, io, wave, zipfile, time, concurrent.futures as cf
 import lameenc
 PROJ = sys.argv[1] if len(sys.argv) > 1 else "eduminicertificados"
@@ -38,15 +38,41 @@ def sintetiza(texto):
         except Exception as e:
             print("  tentando de novo:", str(e)[:120], flush=True); time.sleep(2 + 3 * tentativa)
     raise RuntimeError("falhou: " + texto[:60])
-PAUSA = b"\x00\x00" * int(24000 * 0.28)
+import array
+def tempos(pcm, frases):
+    """Início de cada frase: procura, perto do ponto esperado (pela proporção de letras), a pausa da voz."""
+    a = array.array("h"); a.frombytes(pcm)
+    q = 480                                   # quadros de 20 ms (24 kHz)
+    n = len(a) // q
+    mudo = [max(a[i*q:(i+1)*q]) < 700 and -min(a[i*q:(i+1)*q]) < 700 for i in range(n)]
+    pausas, i = [], 0
+    while i < n:
+        if mudo[i]:
+            j = i
+            while j < n and mudo[j]: j += 1
+            if (j - i) * 0.02 >= 0.14: pausas.append(j * 0.02)     # fim da pausa = começo da fala seguinte
+            i = j
+        else:
+            i += 1
+    dur = len(a) / 24000.0
+    tot = float(sum(len(f) for f in frases)) or 1.0
+    ini, acc, ant = [0.0], 0, 0.0
+    for k in range(len(frases) - 1):
+        acc += len(frases[k])
+        esperado = dur * acc / tot
+        cands = [p for p in pausas if p > ant + 0.4]
+        melhor = min(cands, key=lambda p: abs(p - esperado)) if cands else None
+        t = melhor - 0.05 if melhor is not None and abs(melhor - esperado) < 3.0 else esperado
+        ant = t; ini.append(round(max(t, 0.0), 2))
+    return ini
 def grava(item):
-    pcm, tempos = b"", []
-    for f in item["frases"]:
-        tempos.append(round(len(pcm) / 48000, 2))
-        pcm += sintetiza(f) + PAUSA
+    # o texto inteiro de uma vez (entonação natural, como na amostra aprovada)
+    pcm = sintetiza(" ".join(item["frases"]))
+    pcm += b"\x00\x00" * int(24000 * 0.3)
+    tp = tempos(pcm, item["frases"])
     enc = lameenc.Encoder(); enc.set_bit_rate(48); enc.set_in_sample_rate(24000); enc.set_channels(1); enc.set_quality(2)
     mp3 = enc.encode(pcm) + enc.flush()
-    return item["ah"], mp3, tempos
+    return item["ah"], mp3, tp
 novos = {}
 os.makedirs("audio", exist_ok=True)
 with cf.ThreadPoolExecutor(6) as ex:
