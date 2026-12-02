@@ -18,13 +18,26 @@ for x in Q:
     assert x["resp"] in "ABCDE", x["id"]
     assert x["exp"].startswith("Resposta: letra " + x["resp"]), x["id"]
 
+spec = importlib.util.spec_from_file_location("licoes_src", os.path.join(FONTE, "licoes_src.py"))
+li = importlib.util.module_from_spec(spec); spec.loader.exec_module(li)
+LIC, DES = li.L, li.DESENHOS
+lids = [x["id"] for x in LIC]
+assert len(lids) == len(set(lids)), "ids de lição repetidos"
+for x in LIC:
+    assert x["disc"] in ("Português", "Matemática", "Conhecimentos Específicos"), x["id"]
+    for c in x["cartoes"]:
+        assert "svg" not in c or c["svg"] in DES, (x["id"], c.get("svg"))
+
+def js(v): return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
+
 versao = open(os.path.join(FONTE, "versao.txt"), encoding="utf-8").read().strip()
 html = open(os.path.join(FONTE, "index.html"), encoding="utf-8").read()
-dados = json.dumps(Q, ensure_ascii=False).replace("</", "<\\/")
-html = html.replace("{{VERSAO}}", versao).replace("<!--QUESTOES-->", "<script>\nvar QUESTOES = " + dados + ";\n</script>", 1)
+bloco = ("<script>\nvar QUESTOES = " + js(Q) + ";\nvar LICOES = " + js(LIC) +
+         ";\nvar DESENHOS = " + js(DES) + ";\n</script>")
+html = html.replace("{{VERSAO}}", versao).replace("<!--QUESTOES-->", bloco, 1)
 assert "<!--PORTEIRO-APP-->" in html and html.rstrip().endswith("<!--FIM-APP-->")
 
 with open(os.path.join(RAIZ, "app.html"), "w", encoding="utf-8") as f: f.write(html)
 os.makedirs(os.path.join(RAIZ, "android", "assets"), exist_ok=True)
 with open(os.path.join(RAIZ, "android", "assets", "index.html"), "w", encoding="utf-8") as f: f.write(html)
-print(f"app.html gerado: versão {versao}, {len(Q)} questões, {len(html)//1024} KB")
+print(f"app.html gerado: versão {versao}, {len(Q)} questões, {len(LIC)} lições, {len(html)//1024} KB")
