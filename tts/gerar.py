@@ -5,7 +5,9 @@
 # grava o texto inteiro (WAV 24 kHz), acha o início de cada frase pelas pausas (para a legenda)
 # e converte para MP3. Saída: ~/audios.zip (audio/<ah>.mp3 + audio/novos.json).
 import json, base64, subprocess, urllib.request, os, sys, io, wave, zipfile, time, concurrent.futures as cf
-import lameenc
+import lameenc, urllib.error
+AVISOU = [0]
+FIOS = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].strip() else 2   # pedidos ao mesmo tempo
 PROJ = sys.argv[1] if len(sys.argv) > 1 else "eduminicertificados"
 LIMITE = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else 0          # 0 = tudo
 RAW = "https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/"
@@ -27,16 +29,22 @@ def token():
 def sintetiza(texto):
     corpo = {"input": {"text": texto}, "voice": {"languageCode": "pt-BR", "name": VOZ},
              "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000}}
-    for tentativa in range(5):
+    for tentativa in range(10):
         try:
             req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize",
                 data=json.dumps(corpo).encode(), headers={"Authorization": "Bearer " + token(),
                 "x-goog-user-project": PROJ, "Content-Type": "application/json; charset=utf-8"})
-            wav = base64.b64decode(json.load(urllib.request.urlopen(req, timeout=60))["audioContent"])
+            wav = base64.b64decode(json.load(urllib.request.urlopen(req, timeout=150))["audioContent"])
             with wave.open(io.BytesIO(wav)) as w:
                 return w.readframes(w.getnframes())          # PCM 16 bits mono 24 kHz
+        except urllib.error.HTTPError as e:
+            corpo_erro = e.read().decode("utf-8", "replace")
+            if not AVISOU[0]:
+                AVISOU[0] = 1; print("  Google respondeu", e.code, corpo_erro[:400].replace("\n", " "), flush=True)
+            espera = min(90, 20 * (tentativa + 1)) if e.code == 429 else 3 + 3 * tentativa
+            print(f"  {e.code}: esperando {espera}s e tentando de novo", flush=True); time.sleep(espera)
         except Exception as e:
-            print("  tentando de novo:", str(e)[:120], flush=True); time.sleep(2 + 3 * tentativa)
+            print("  tentando de novo:", str(e)[:120], flush=True); time.sleep(5 + 5 * tentativa)
     raise RuntimeError("falhou: " + texto[:60])
 import array
 def tempos(pcm, frases):
@@ -83,12 +91,12 @@ novos = {ah: t for ah, t in novos.items() if os.path.exists("audio/" + ah + ".mp
 itens = [i for i in itens if i["ah"] not in novos]
 print(f"retomando: {len(novos)} já gravados aqui, faltam {len(itens)}", flush=True)
 falhas = 0
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(FIOS) as ex:
     for n, (ah, mp3, inicios) in enumerate(ex.map(grava, itens), 1):
         if mp3 is None: falhas += 1; continue
         open("audio/" + ah + ".mp3", "wb").write(mp3); novos[ah] = inicios
         json.dump({"voz": VOZ, "tempos": novos}, open("audio/novos.json", "w"))
-        if n % 20 == 0 or n == len(itens): print(f"  {n}/{len(itens)} prontos", flush=True)
+        if n % 10 == 0 or n == len(itens): print(f"  {n}/{len(itens)} prontos ({time.strftime('%H:%M')})", flush=True)
 if falhas: print("ATENÇÃO:", falhas, "textos falharam; rode de novo para tentar só esses", flush=True)
 with zipfile.ZipFile("audios.zip", "w", zipfile.ZIP_STORED) as z:
     for ah in novos: z.write("audio/" + ah + ".mp3")
