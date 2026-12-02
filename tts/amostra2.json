@@ -1,0 +1,13 @@
+{
+ "estilo": "Você é um professor brasileiro simpático e animado, explicando a matéria para um adulto que está estudando para um concurso. Fale em português do Brasil, de forma natural, calorosa e expressiva, dando ênfase às palavras importantes, com pausas curtas e sem exagero.",
+ "textos": [
+  "Bora entender proporção? Calma... é mais fácil do que parece, prometo! Imagina a padaria do seu bairro. Um pão custa um real. Levou três pães? Três reais. Levou seis? Seis reais! Viu só? Dobrou o pão... dobrou o preço! Quando duas coisas crescem juntas, na mesma medida, a gente diz que elas são proporcionais. Guarda essa ideia aí, que ela é a base da famosa regra de três!",
+  "Agora, olha só a pegadinha mais famosa das placas do Brasil! No cartaz está escrito: aluga-se equipamentos. Parece certinho, né? Pois não é! Faz o teste comigo: troca por são alugados. Equipamentos... são alugados. Percebeu? Equipamentos está no plural! Então o verbo também vai pro plural: alugam-se equipamentos. Quando o verbo não combina com quem ele se refere, isso é erro de concordância verbal. Então, sem medo de errar: a resposta certa é a letra A!",
+  "Tabela pedindo o total de alunos! Os números são: 88, 75, 75, 70 e 55. Pra não errar, soma de dois em dois. Oitenta e oito mais setenta e cinco: 163. Setenta e cinco mais setenta: 145. Agora junta os dois: 308. Mais cinquenta e cinco... 363 alunos! Escola cheia, hein? A resposta certa é a letra bê."
+ ],
+ "versoes": [
+  {"arquivo": "1_chirp_charon", "voz": {"languageCode": "pt-BR", "name": "pt-BR-Chirp3-HD-Charon"}},
+  {"arquivo": "2_gemini_flash_charon", "voz": {"languageCode": "pt-BR", "name": "Charon", "modelName": "gemini-2.5-flash-tts"}, "estilo": true},
+  {"arquivo": "3_gemini_pro_charon", "voz": {"languageCode": "pt-BR", "name": "Charon", "modelName": "gemini-2.5-pro-tts"}, "estilo": true}
+ ]
+}
