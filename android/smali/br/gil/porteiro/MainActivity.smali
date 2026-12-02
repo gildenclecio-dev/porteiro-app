@@ -5,6 +5,7 @@
 .field public web:Landroid/webkit/WebView;
 .field public ponte:Lbr/gil/porteiro/Ponte;
 .field public volatile noMenu:Z
+.field public cromo:Lbr/gil/porteiro/Cromo;
 
 .method public constructor <init>()V
     .locals 0
@@ -28,6 +29,14 @@
     const/4 v2, 0x1
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
+    const/4 v3, 0x0
+    invoke-virtual {v1, v3}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
+
+    # tela cheia dos videos
+    new-instance v3, Lbr/gil/porteiro/Cromo;
+    invoke-direct {v3, p0}, Lbr/gil/porteiro/Cromo;-><init>(Lbr/gil/porteiro/MainActivity;)V
+    iput-object v3, p0, Lbr/gil/porteiro/MainActivity;->cromo:Lbr/gil/porteiro/Cromo;
+    invoke-virtual {v0, v3}, Landroid/webkit/WebView;->setWebChromeClient(Landroid/webkit/WebChromeClient;)V
 
     new-instance v1, Lbr/gil/porteiro/Ponte;
     invoke-direct {v1, p0}, Lbr/gil/porteiro/Ponte;-><init>(Lbr/gil/porteiro/MainActivity;)V
@@ -49,16 +58,40 @@
     invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
     move-result v3
     if-eqz v3, :local
-    const-string v1, "file:///android_asset/"
+    goto :carregar
+
+    # sem versao guardada: le a copia que vem dentro do APK
+    :local
+    :try_start_a
+    invoke-virtual {p0}, Lbr/gil/porteiro/MainActivity;->getAssets()Landroid/content/res/AssetManager;
+    move-result-object v2
+    const-string v3, "index.html"
+    invoke-virtual {v2, v3}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    move-result-object v2
+    new-instance v3, Ljava/util/Scanner;
+    const-string v4, "UTF-8"
+    invoke-direct {v3, v2, v4}, Ljava/util/Scanner;-><init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    const-string v4, "\\A"
+    invoke-virtual {v3, v4}, Ljava/util/Scanner;->useDelimiter(Ljava/lang/String;)Ljava/util/Scanner;
+    move-result-object v3
+    invoke-virtual {v3}, Ljava/util/Scanner;->next()Ljava/lang/String;
+    move-result-object v2
+    :try_end_a
+    .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_a} :falha_asset
+    goto :carregar
+
+    :falha_asset
+    const-string v1, "file:///android_asset/index.html"
+    invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
+    goto :mostrar
+
+    # endereco https: o YouTube exige saber de onde vem o video (sem isso da "Erro 153")
+    :carregar
+    const-string v1, "https://gildenclecio-dev.github.io/porteiro-app/"
     const-string v3, "text/html"
     const-string v4, "utf-8"
     const/4 v5, 0x0
     invoke-virtual/range {v0 .. v5}, Landroid/webkit/WebView;->loadDataWithBaseURL(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    goto :mostrar
-
-    :local
-    const-string v1, "file:///android_asset/index.html"
-    invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
 
     :mostrar
     invoke-virtual {p0, v0}, Lbr/gil/porteiro/MainActivity;->setContentView(Landroid/view/View;)V
@@ -74,6 +107,14 @@
 
 .method public onBackPressed()V
     .locals 3
+    iget-object v0, p0, Lbr/gil/porteiro/MainActivity;->cromo:Lbr/gil/porteiro/Cromo;
+    if-eqz v0, :semvideo
+    invoke-virtual {v0}, Lbr/gil/porteiro/Cromo;->ativo()Z
+    move-result v1
+    if-eqz v1, :semvideo
+    invoke-virtual {v0}, Lbr/gil/porteiro/Cromo;->onHideCustomView()V
+    return-void
+    :semvideo
     iget-boolean v0, p0, Lbr/gil/porteiro/MainActivity;->noMenu:Z
     if-eqz v0, :sair
     iget-object v0, p0, Lbr/gil/porteiro/MainActivity;->web:Landroid/webkit/WebView;

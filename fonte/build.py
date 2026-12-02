@@ -45,6 +45,39 @@ for x in LIC:
         assert "svg" not in c or c["svg"] in DES, (x["id"], c.get("svg"))
         assert c.get("fala"), ("cartão sem fala", x["id"], c["t"])
 
+# ---- áudio: frases (legenda) e voz do Google gravada (tts/gerar.py grava audio/<ah>.mp3) ----
+import hashlib
+sys.path.insert(0, FONTE)
+from fala import pronuncia, frases
+VOZ = open(os.path.join(FONTE, "voz.txt"), encoding="utf-8").read().strip()
+idx_path = os.path.join(RAIZ, "audio", "indice.json")
+INDICE = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {}
+ROTEIRO, com_audio = [], 0
+def prepara(texto):
+    """Devolve (fim de cada frase no texto, hash do áudio, tempos de início de cada frase ou None)."""
+    global com_audio
+    fs = frases(texto)
+    fr, pos = [], 0
+    for f in fs:
+        pos = texto.index(f, pos) + len(f); fr.append(pos)
+    faladas = [pronuncia(f) for f in fs]
+    ah = hashlib.sha1((VOZ + "|" + "\n".join(faladas)).encode("utf-8")).hexdigest()[:16]
+    ROTEIRO.append({"ah": ah, "frases": faladas})
+    tp = INDICE.get(ah)
+    if tp: com_audio += 1
+    return fr, ah, (tp if tp and len(tp) == len(fs) else None)
+for x in Q:
+    x["fr"], x["ah"], tp = prepara(x["exp"])
+    if tp: x["tp"] = tp
+for l in LIC:
+    for c in l["cartoes"]:
+        c["fr"], c["ah"], tp = prepara(c["fala"])
+        if tp: c["tp"] = tp
+vistos = set(); ROTEIRO = [r for r in ROTEIRO if not (r["ah"] in vistos or vistos.add(r["ah"]))]
+os.makedirs(os.path.join(RAIZ, "tts"), exist_ok=True)
+json.dump({"voz": VOZ, "itens": ROTEIRO}, open(os.path.join(RAIZ, "tts", "roteiro.json"), "w", encoding="utf-8"),
+          ensure_ascii=False)
+
 def js(v): return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 
 versao = open(os.path.join(FONTE, "versao.txt"), encoding="utf-8").read().strip()
@@ -57,4 +90,5 @@ assert "<!--PORTEIRO-APP-->" in html and html.rstrip().endswith("<!--FIM-APP-->"
 with open(os.path.join(RAIZ, "app.html"), "w", encoding="utf-8") as f: f.write(html)
 os.makedirs(os.path.join(RAIZ, "android", "assets"), exist_ok=True)
 with open(os.path.join(RAIZ, "android", "assets", "index.html"), "w", encoding="utf-8") as f: f.write(html)
-print(f"app.html gerado: versão {versao}, {len(Q)} questões ({novas} com explicação nova), {len(LIC)} lições, {len(html)//1024} KB")
+print(f"app.html gerado: versão {versao}, {len(Q)} questões ({novas} com explicação nova), {len(LIC)} lições, "
+      f"{com_audio}/{len(ROTEIRO)} textos com voz gravada ({VOZ}), {len(html)//1024} KB")

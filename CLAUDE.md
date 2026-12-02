@@ -9,7 +9,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   A versão nova vale na PRÓXIMA vez que o app for aberto. O CDN do raw pode levar ~5 min para servir a versão nova.
 - O app só aceita o arquivo se tiver `<!--PORTEIRO-APP-->` e `<!--FIM-APP-->` (não remova esses marcadores).
 - O histórico (acertos, erros, último resultado por questão) fica no celular (SharedPreferences, chave `s`)
-  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}, pos:{disciplina:"idLicao:n"|"fim"}}`
+  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}, pos:{disciplina:"idLicao:n"|"fim"}, vel, vozTipo:"google"|"celular", vozCel}`
   ou faça migração compatível; os `id` das questões e das lições não devem mudar. "Zerar" apaga só ac/er/ult.
 - Tudo de tela, funções e questões muda só com push em `main`. APK novo só para recurso nativo novo
   (permissão Android, notificação, câmera etc.).
@@ -32,8 +32,24 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
 - `fonte/versao.txt` – versão mostrada no rodapé do menu. Aumente a cada publicação.
 - `fonte/build.py` – gera `app.html` (publicado) e `android/assets/index.html` (cópia dentro do APK).
 - `android/` – fonte da casca (smali + manifest, montado com Apktool). Ponte JS → `window.Android`:
-  `falar(t)`, `parar()`, `falando()`, `estado()` (voz: <0 = sem pt-BR, -99 = carregando),
+  `falar(t)`, `parar()`, `falando()`, `estado()` (voz: <0 = sem pt-BR, -99 = carregando), `vozes()`, `usarVoz(n)`, `velocidade(f)` (4.0),
   `salvar(s)`, `carregar()`, `tela(bool)` (true = fora do menu; o botão voltar chama `voltar()`).
+
+## Voz (áudio com legenda)
+- Texto falado = `fala` das lições e `EXP` das questões. Tom: professor amigável, leve, com humor, frases curtas.
+  A letra certa só no fim ("A resposta certa é a letra B."). Nada de símbolo, sigla estranha, "usa" (a voz lê USA),
+  número colado em letra ("4a"); integrais em algarismos sem ponto, dinheiro e decimais por extenso.
+- `fonte/fala.py` (e `pronuncia()` no index.html): o que a voz lê sem mudar a legenda — letra B vira "bê",
+  siglas por extenso, milhar sem ponto. `frases()` divide em frases (uma legenda por frase).
+- Voz do Google (Chirp 3 HD, voz em `fonte/voz.txt`): o build gera `tts/roteiro.json` (hash `ah` por texto).
+  A rede do Claude NÃO chega no Google: grava-se no Cloud Shell do Gil (projeto eduminicertificados, API já ativa):
+  `curl -sL https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/tts/g.sh | bash`
+  (digite o comando em pedaços curtos: o terminal trava com texto longo). Ele baixa `audios.zip` para ~/Downloads
+  (pasta ligada ao Claude): extraia em `audio/` (mp3 por `ah`) e junte `novos.json` em `audio/indice.json`
+  (`{ah: [início de cada frase em s]}`); o build marca `tp` e o app toca de raw.githubusercontent com legenda.
+  Sem internet ou sem gravação: voz do celular, frase por frase, com legenda. Texto mudou = hash novo = regravar só ele.
+- Casca 4.0 (APK): `vozes()`, `usarVoz(nome)`, `velocidade(f)`, tela cheia de vídeo (`Cromo`), página com
+  endereço https (o YouTube embutido exige; sem isso dá Erro 153). Na casca 3.0 o vídeo vira link.
 
 ## Publicar uma mudança
 1. Editar `fonte/…`, aumentar `fonte/versao.txt`.

@@ -105,6 +105,43 @@
   .fim-lic p { margin: 0 0 14px; color: #56616e; }
   .grande-s { display: block; width: 100%; text-align: center; padding: 15px 12px; border-radius: 14px; border: 0; background: #1c3f6e; color: #fff; font-size: 18px; font-weight: bold; }
 
+  /* legenda do áudio: a frase que está sendo falada, grande, embaixo da tela */
+  .legenda { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(14, 30, 52, .97); color: #fff;
+             padding: 14px 16px 16px; box-shadow: 0 -3px 12px rgba(0,0,0,.3); }
+  .legenda.on { display: block; animation: sobe .2s ease-out; }
+  @keyframes sobe { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .leg-txt { font-size: 21px; line-height: 1.4; min-height: 2.8em; }
+  .leg-pe { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .leg-pe span { font-size: 13px; opacity: .7; }
+  .leg-pe button { background: #ffc61f; color: #3d2d00; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 16px; font-weight: bold; }
+  body.falando .conteudo { padding-bottom: 190px; }
+
+  /* vídeo embutido */
+  .vbox { position: relative; margin-top: 14px; background: #000; border-radius: 12px; overflow: hidden; }
+  .vcapa { position: relative; display: block; width: 100%; padding-top: 56.25%; border: 0; background: #000 center/cover no-repeat; cursor: pointer; }
+  .vcapa .vplay { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: #e62117; color: #fff;
+                  font-size: 24px; display: flex; align-items: center; justify-content: center; }
+  .vcapa .vtit { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; font-size: 14px; text-align: left; }
+  .vframe { position: relative; width: 100%; padding-top: 56.25%; }
+  .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vbarra { display: flex; gap: 8px; padding: 8px; background: #111; }
+  .vbarra button { flex: 1; padding: 10px; border: 0; border-radius: 8px; background: #2a2f36; color: #fff; font-size: 15px; }
+  .vsair { display: none; position: absolute; top: 12px; right: 12px; z-index: 5; padding: 10px 14px; border: 0; border-radius: 10px; background: rgba(0,0,0,.65); color: #fff; font-size: 15px; font-weight: bold; }
+  .vbox:fullscreen, .vbox:-webkit-full-screen { border-radius: 0; }
+  .vbox:fullscreen .vframe, .vbox:-webkit-full-screen .vframe, .vbox.cheia .vframe { padding-top: 0; height: 100%; }
+  .vbox:fullscreen .vsair, .vbox:-webkit-full-screen .vsair, .vbox.cheia .vsair { display: block; }
+  .vbox:fullscreen .vbarra, .vbox:-webkit-full-screen .vbarra, .vbox.cheia .vbarra { display: none; }
+  .vbox.cheia { position: fixed; inset: 0; z-index: 100; margin: 0; border-radius: 0; }
+
+  /* tela de voz */
+  .opc { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 14px; margin: 0 0 8px; border: 2px solid #d5dae1; border-radius: 12px; background: #fff;
+         font-size: 17px; text-align: left; color: #16202c; }
+  .opc.sel { border-color: #1b7f2a; background: #eef8ef; }
+  .opc .marca { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid #9aa3ad; }
+  .opc.sel .marca { border-color: #1b7f2a; background: #1b7f2a; box-shadow: inset 0 0 0 4px #fff; }
+  .opc small { display: block; color: #6b7682; font-size: 13px; }
+  .opc .testar { margin-left: auto; flex: none; padding: 8px 12px; border: 1px solid #1c3f6e; border-radius: 8px; background: #fff; color: #1c3f6e; font-size: 14px; }
+
   /* sobre */
   .bloco { background: #fff; border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 17px; }
   .bloco h3 { margin: 0 0 8px; font-size: 19px; color: #1c3f6e; }
@@ -132,6 +169,7 @@
     <button class="mega verde" onclick="abrirEstudar()"><span>📖</span>Estudar conteúdo</button>
     <div class="contagem" id="contagem"></div>
     <button class="linha" onclick="ir('sobre')">ℹ️ Sobre a prova e o cargo ›</button>
+    <button class="linha" style="margin-top:10px" onclick="abrirVoz()">🔊 Voz e velocidade ›</button>
     <div class="rodape">App de estudo pessoal. Não é da FACAPE nem da Prefeitura.<br>Confira sempre o edital oficial no site da FACAPE.<br><span id="versao"></span></div>
   </div>
 </div>
@@ -245,6 +283,33 @@
   </div>
 </div>
 
+<!-- ============ VOZ ============ -->
+<div id="voz" class="tela">
+  <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit">Voz e velocidade</span></div>
+  <div class="conteudo">
+    <div class="bloco">
+      <h3>🎙️ Qual voz?</h3>
+      <div id="vozTipo"></div>
+    </div>
+    <div class="bloco">
+      <h3>🐢 Velocidade</h3>
+      <div id="vozVel"></div>
+    </div>
+    <div class="bloco" id="vozCelBloco" style="display:none">
+      <h3>📱 Vozes do celular</h3>
+      <p class="pequeno">Usadas quando não há internet, ou se você escolher a voz do celular.</p>
+      <div id="vozCel"></div>
+    </div>
+    <button class="grande-s" onclick="testarVoz()">🔊 Ouvir um teste</button>
+  </div>
+</div>
+
+<!-- legenda do áudio -->
+<div class="legenda" id="legenda">
+  <div class="leg-txt" id="legTxt"></div>
+  <div class="leg-pe"><span id="legQual"></span><button onclick="pararVoz()">■ Parar</button></div>
+</div>
+
 <!--QUESTOES-->
 <script>
 var VERSAO_APP = "{{VERSAO}}";
@@ -260,16 +325,17 @@ var INFO = {
 };
 var ERRADAS = "*erradas";
 var A = window.Android || null;
-// acertos e erros por disciplina; último resultado por questão; lições concluídas; onde parou no estudo
+// acertos e erros por disciplina; último resultado por questão; lições concluídas; onde parou no estudo; voz (vel, vozTipo, vozCel)
 var dados = { ac: {}, er: {}, ult: {}, lic: {}, pos: {} };
 var filtro = null, baralho = [], atual = null, respondida = false, timer = null;
 var telaAtual = "inicio", discEst = null, idx = 0, SEQ = {};
-var TELAS = ["inicio", "sobre", "questoes", "questao", "estudar", "licao"];
+var TELAS = ["inicio", "sobre", "questoes", "questao", "estudar", "licao", "voz"];
 
 function carregar() {
   try {
     var s = A ? A.carregar() : localStorage.getItem("dados");
-    if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; dados.lic = d.lic || {}; dados.pos = d.pos || {}; }
+    if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; dados.lic = d.lic || {}; dados.pos = d.pos || {};
+             dados.vel = d.vel; dados.vozTipo = d.vozTipo; dados.vozCel = d.vozCel; }
   } catch (e) {}
 }
 function salvar() {
@@ -293,6 +359,8 @@ function ir(t) {
   window.scrollTo(0, 0);
 }
 function voltar() {   // também é chamada pelo botão voltar do Android
+  if (emTelaCheia()) { sairTelaCheia(); return; }
+  if (el("legenda").className.indexOf("on") >= 0) { pararVoz(); return; }
   if (telaAtual === "questao") abrirQuestoes();
   else if (telaAtual === "licao") abrirEstudar();
   else mostrarInicio();
@@ -441,43 +509,143 @@ function responder(L) {
   setTimeout(function () { el("acoesQ").scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
 }
 
-// explicação falada: a letra certa só aparece no fim (quem tocar sem querer não ouve a resposta logo de cara)
-function falaQuestao(q) {
-  var m = /^Resposta: letra ([A-E])\.\s*/.exec(q.exp);
-  return m ? q.exp.slice(m[0].length) + " Portanto, a resposta certa é a letra " + m[1] + "." : q.exp;
+// ---------- voz: gravação do Google (com legenda) ou, sem internet, a voz do celular ----------
+var AUDIO_URL = "https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/audio/";
+var fala = null, player = null;
+var VELS = [["Devagar", 0.85], ["Normal", 1], ["Mais rápida", 1.15]];
+function velocidade() { return dados.vel || 1; }
+function querGoogle() { return dados.vozTipo !== "celular"; }
+function pronuncia(t) {   // mesmas regras de fonte/fala.py: o que a voz lê, sem mudar a legenda
+  var S = { SAMU: "Samu", FACAPE: "Facape", EPI: "é pê í", EPC: "é pê cê", MMC: "eme eme cê", MDC: "eme dê cê",
+            IBGE: "í bê gê é", SUS: "sus", CNH: "cê ene agá", CIPA: "Cipa" };
+  t = String(t).replace(/→/g, ", ").replace(/%/g, " por cento").replace(/(\d)\.(\d{3})\b/g, "$1$2");
+  for (var k in S) t = t.replace(new RegExp("\\b" + k + "\\b", "g"), S[k]);
+  return t.replace(/(^|[^A-Za-zÀ-ú])B(?![A-Za-zÀ-ú])/g, "$1bê").replace(/\s+/g, " ").trim();
 }
-
-// ---------- voz ----------
+function partes(t, fr) {   // frases do texto (uma legenda por frase)
+  if (fr && fr.length) { var out = [], ini = 0; for (var i = 0; i < fr.length; i++) { out.push(t.slice(ini, fr[i]).trim()); ini = fr[i]; } return out; }
+  var m = t.match(/[^.!?…]+[.!?…]*/g) || [t], r = [];
+  m.forEach(function (x) { x = x.trim(); if (!x) return; if (r.length && r[r.length - 1].length < 28) r[r.length - 1] += " " + x; else r.push(x); });
+  return r;
+}
 function falando() {
   try { return A ? A.falando() : (window.speechSynthesis && speechSynthesis.speaking); } catch (e) { return false; }
 }
+function legenda(txt, qual) {
+  el("legTxt").textContent = txt; el("legQual").textContent = qual || "";
+  el("legenda").className = "legenda on"; document.body.className = "falando";
+}
 function pararVoz() {
+  fala = null;
+  if (player) { try { player.pause(); } catch (e) {} player = null; }
   try { if (A) A.parar(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   if (timer) { clearInterval(timer); timer = null; }
   var b = el("ouvir"); if (b) b.textContent = "🔊 Ouvir";
   b = el("ouvirLic"); if (b) b.textContent = "🔊 Ouvir a explicação";
+  el("legenda").className = "legenda"; document.body.className = "";
 }
-function tocar(t, idBotao, idDica) {
-  if (falando()) { pararVoz(); return; }
+// t = texto (legenda), fr = fim de cada frase, ah = arquivo gravado, tp = início de cada frase no arquivo
+function tocar(t, fr, ah, tp, idBotao, idDica) {
+  if (fala) { pararVoz(); return; }
+  fala = { partes: partes(t, fr), i: 0, dica: idDica };
+  el(idBotao).textContent = "■ Parar";
+  if (ah && tp && tp.length === fala.partes.length && querGoogle()) tocarGravacao(ah, tp);
+  else falarParte();
+}
+function tocarGravacao(ah, tp) {
+  var f = fala, a = new Audio(AUDIO_URL + ah + ".mp3"), comecou = false;
+  player = a;
+  try { a.playbackRate = velocidade(); } catch (e) {}
+  function trocar() { if (fala !== f || player !== a) return; f.i = 0; player = null; try { a.pause(); } catch (e) {} falarParte(); }
+  a.ontimeupdate = function () {
+    if (fala !== f) return;
+    comecou = true;
+    var tt = a.currentTime, i = 0;
+    while (i + 1 < tp.length && tp[i + 1] <= tt) i++;
+    if (i !== f.i || el("legTxt").textContent !== f.partes[i]) { f.i = i; legenda(f.partes[i], "voz do Google"); }
+  };
+  a.onended = function () { if (fala === f) pararVoz(); };
+  a.onerror = function () { if (!comecou) trocar(); };
+  legenda(f.partes[0], "carregando a voz...");
+  var p = a.play(); if (p && p.catch) p.catch(function () { if (!comecou) trocar(); });
+  setTimeout(function () { if (!comecou) trocar(); }, 7000);   // internet lenta ou ausente: voz do celular
+}
+function falarParte() {   // voz do celular, uma frase por vez, com a legenda acompanhando
+  var f = fala; if (!f) return;
+  if (f.i >= f.partes.length) { pararVoz(); return; }
+  var s = f.partes[f.i], dito = pronuncia(s);
   if (A) {
     var st = A.estado();
-    if (st < 0) {
-      el(idDica).textContent = st === -99 ? "O leitor de voz ainda está carregando, toque de novo em instantes."
-        : "Seu celular não tem a voz em português. Vá em Configurações › Idioma › Saída de texto para voz e instale Português (Brasil).";
-      if (st === -99) return;
-    }
-    A.falar(t);
+    if (st === -99) { el(f.dica).textContent = "O leitor de voz ainda está carregando, toque de novo em instantes."; pararVoz(); return; }
+    if (st < 0) el(f.dica).textContent = "Seu celular não tem a voz em português. Vá em Configurações › Idioma › Saída de texto para voz e instale Português (Brasil).";
+    try { if (A.velocidade) A.velocidade(velocidade()); } catch (e) {}
+    A.falar(dito);
   } else if (window.speechSynthesis) {
-    var u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; speechSynthesis.speak(u);
+    var u = new SpeechSynthesisUtterance(dito); u.lang = "pt-BR"; u.rate = velocidade(); speechSynthesis.speak(u);
   }
-  el(idBotao).textContent = "■ Parar";
+  legenda(s, "voz do celular");
+  var inicio = Date.now(), ouviu = false, estimado = 1200 + dito.length * 80 / velocidade();
   if (timer) clearInterval(timer);
-  var inicio = Date.now();
   timer = setInterval(function () {
-    if (Date.now() - inicio > 1500 && !falando()) { pararVoz(); }
-  }, 400);
+    if (fala !== f) { clearInterval(timer); timer = null; return; }
+    var agora = falando(); if (agora) ouviu = true;
+    var passou = Date.now() - inicio;
+    if ((ouviu && !agora) || (!ouviu && passou > estimado) || passou > estimado * 3) {
+      clearInterval(timer); timer = null; f.i++;
+      setTimeout(function () { if (fala === f) falarParte(); }, 180);
+    }
+  }, 150);
 }
-function ouvir() { if (atual) tocar(falaQuestao(atual), "ouvir", "dica"); }
+function ouvir() { if (atual) tocar(atual.exp, atual.fr, atual.ah, atual.tp, "ouvir", "dica"); }
+
+// ---------- tela de voz ----------
+function abrirVoz() {
+  var h = "";
+  [["google", "Voz do Google", "a mais natural · precisa de internet"], ["celular", "Voz do celular", "funciona sem internet"]].forEach(function (o) {
+    var sel = (o[0] === "google") === querGoogle();
+    h += '<button class="opc' + (sel ? ' sel' : '') + '" onclick="dados.vozTipo=\'' + o[0] + '\';salvar();abrirVoz()"><span class="marca"></span><span>' + o[1] + '<small>' + o[2] + '</small></span></button>';
+  });
+  el("vozTipo").innerHTML = h; h = "";
+  VELS.forEach(function (v) {
+    h += '<button class="opc' + (velocidade() === v[1] ? ' sel' : '') + '" onclick="dados.vel=' + v[1] + ';salvar();abrirVoz()"><span class="marca"></span><span>' + v[0] + '</span></button>';
+  });
+  el("vozVel").innerHTML = h; h = "";
+  var lista = vozesCelular();
+  el("vozCelBloco").style.display = lista.length ? "block" : "none";
+  lista.forEach(function (v, i) {
+    h += '<div class="opc' + (dados.vozCel === v.n ? ' sel' : '') + '" onclick="escolherVozCel(\'' + v.n + '\')"><span class="marca"></span><span>Voz ' + (i + 1) +
+         '<small>' + (v.r ? 'precisa de internet' : 'no celular') + ' · qualidade ' + (v.q >= 500 ? 'muito alta' : v.q >= 400 ? 'alta' : 'normal') + '</small></span>' +
+         '<button class="testar" onclick="event.stopPropagation();escolherVozCel(\'' + v.n + '\',true)">Testar</button></div>';
+  });
+  el("vozCel").innerHTML = h;
+  if (telaAtual !== "voz") ir("voz");
+}
+function vozesCelular() {
+  try { if (A && A.vozes) { var l = JSON.parse(A.vozes() || "[]"); return l.filter(function (v) { return !v.x; }).sort(function (a, b) { return b.q - a.q; }); } } catch (e) {}
+  return [];
+}
+function escolherVozCel(nome, testar) {
+  dados.vozCel = nome; salvar();
+  try { A.usarVoz(nome); } catch (e) {}
+  abrirVoz();
+  if (testar) { var g = dados.vozTipo; dados.vozTipo = "celular"; pararVoz(); tocar(TESTE, null, null, null, "ouvirLic", "dicaLic"); dados.vozTipo = g; }
+}
+var TESTE = "Olá! Eu sou a voz do aplicativo do porteiro. Bora estudar? Prometo que vai ser leve e divertido.";
+function testarVoz() { pararVoz(); tocar(TESTE, null, null, null, "ouvirLic", "dicaLic"); }
+function aplicarVozCelular() {   // escolhe a melhor voz do celular (ou a que a pessoa escolheu) quando o leitor ficar pronto
+  if (!A || !A.vozes) return;
+  var tentativas = 0;
+  (function tenta() {
+    if (A.estado() === -99) { if (++tentativas < 40) setTimeout(tenta, 500); return; }
+    var lista = vozesCelular(), nome = dados.vozCel;
+    if (!nome || !lista.some(function (v) { return v.n === nome; })) {
+      var local = lista.filter(function (v) { return !v.r; });
+      nome = (local[0] || lista[0] || {}).n;
+    }
+    if (nome) try { A.usarVoz(nome); } catch (e) {}
+    try { A.velocidade(velocidade()); } catch (e) {}
+  })();
+}
 
 // ---------- estudo: um cartão atrás do outro, continua de onde parou ----------
 function abrirEstudar() {
@@ -532,9 +700,7 @@ function mostrarCartao() {
     h += '<div class="lic-x">' + c.x + '</div>';
     if (c.ex) h += '<div class="ex"><b>Exemplo</b>' + c.ex + '</div>';
     if (c.dica) h += '<div class="dicaC"><b>💡 Dica</b>' + c.dica + '</div>';
-    if (l.video && it.i === l.cartoes.length - 1)
-      h += '<a class="video" href="https://www.youtube.com/watch?v=' + encodeURIComponent(l.video.id) + '" target="_blank" rel="noopener">' +
-           '<span class="v-play">▶</span><span>Vídeo sobre este assunto (' + l.video.min + ' min, abre no YouTube)</span></a>';
+    if (l.video && it.i === l.cartoes.length - 1) h += blocoVideo(l.video);
   }
   el("cartao").innerHTML = h;
   animar();
@@ -556,9 +722,8 @@ function cartaoAnt() {
 }
 function ouvirCartao() {
   var it = seqDe(discEst)[idx];
-  var t = it.fim ? "Parabéns! Você chegou ao fim de todo o conteúdo de " + discEst + ". Agora, o melhor jeito de fixar é treinar as questões. Quando quiser revisar, toque em começar de novo."
-                 : it.l.cartoes[it.i].fala;
-  tocar(t, "ouvirLic", "dicaLic");
+  if (it.fim) tocar("Parabéns! Você chegou ao fim de todo o conteúdo de " + discEst + ". Agora o melhor jeito de fixar é treinar as questões. E quando quiser revisar, é só tocar em começar de novo.", null, null, null, "ouvirLic", "dicaLic");
+  else { var c = it.l.cartoes[it.i]; tocar(c.fala, c.fr, c.ah, c.tp, "ouvirLic", "dicaLic"); }
 }
 
 // arrastar o dedo para o lado também troca de cartão
@@ -571,6 +736,39 @@ function ouvirCartao() {
   }, false);
 })();
 
+// ---------- vídeo do YouTube dentro do app, com tela cheia ----------
+function podeEmbutir() { return !A || !!A.vozes; }   // a casca nova (4.0) tem o necessário para o YouTube tocar dentro do app
+function blocoVideo(v) {
+  var id = encodeURIComponent(v.id);
+  if (!podeEmbutir())
+    return '<a class="video" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener"><span class="v-play">▶</span><span>Vídeo sobre este assunto (' + v.min + ' min, abre no YouTube)</span></a>';
+  return '<div class="vbox" id="vbox"><button class="vcapa" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)" onclick="tocarVideo(\'' + id + '\')">' +
+         '<span class="vplay">▶</span><span class="vtit">🎬 Vídeo sobre este assunto · ' + v.min + ' min</span></button>' +
+         '<button class="vsair" onclick="sairTelaCheia()">✕ Sair da tela cheia</button>' +
+         '<div class="vbarra"><button onclick="telaCheia()">⛶ Tela cheia</button></div></div>';
+}
+function tocarVideo(id) {
+  pararVoz();
+  var capa = document.querySelector("#vbox .vcapa"); if (!capa) return;
+  var f = document.createElement("div"); f.className = "vframe";
+  f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" ' +
+                'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  capa.parentNode.replaceChild(f, capa);
+}
+function telaCheia() {
+  var box = el("vbox"); if (!box) return;
+  if (box.querySelector(".vcapa")) tocarVideo(box.querySelector(".vcapa").getAttribute("onclick").split("'")[1]);
+  var pede = box.requestFullscreen || box.webkitRequestFullscreen;
+  var falhou = function () { box.classList.add("cheia"); };
+  try { var p = pede ? pede.call(box) : null; if (!pede) falhou(); else if (p && p.catch) p.catch(falhou); } catch (e) { falhou(); }
+}
+function emTelaCheia() { return !!(document.fullscreenElement || document.webkitFullscreenElement || document.querySelector(".vbox.cheia")); }
+function sairTelaCheia() {
+  var d = document;
+  try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch (e) {}
+  var b = d.querySelector(".vbox.cheia"); if (b) b.classList.remove("cheia");
+}
+
 // ---------- partida ----------
 carregar();
 (function () {
@@ -582,6 +780,7 @@ carregar();
   el("sobreApp").textContent = "As " + QUESTOES.length + " questões são de " + orgs.length + " provas de porteiro feitas pela FACAPE (" + orgs.join("; ") +
     "), com a resposta do gabarito oficial definitivo. Algumas têm o texto adaptado e as imagens descritas. O conteúdo para estudar tem " + LICOES.length + " assuntos.";
 })();
+aplicarVozCelular();
 el("versao").textContent = "versão " + VERSAO_APP + " · " + QUESTOES.length + " questões · " + LICOES.length + " assuntos";
 mostrarInicio();
 </script>
