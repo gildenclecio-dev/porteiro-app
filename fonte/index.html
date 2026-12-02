@@ -116,6 +116,14 @@
   .fim-lic p { margin: 0 0 14px; color: #56616e; }
   .grande-s { display: block; width: 100%; text-align: center; padding: 15px 12px; border-radius: 14px; border: 0; background: #1c3f6e; color: #fff; font-size: 18px; font-weight: bold; }
 
+  /* aviso ao abrir o app: quantos dias faltam (pisca, fala e some) */
+  .aviso-abre { display: none; position: fixed; left: 14px; right: 14px; top: 90px; z-index: 90; padding: 20px 18px; border-radius: 20px;
+                border: 4px solid #ffc61f; background: #d62828; color: #fff; text-align: center; font-size: 25px; font-weight: bold; line-height: 1.25;
+                box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: opacity .6s; animation: alerta 1s ease-in-out infinite; }
+  .aviso-abre.on { display: block; }
+  .aviso-abre.some { opacity: 0; }
+  .aviso-abre small { display: block; font-size: 18px; font-weight: normal; margin-top: 10px; }
+  .aviso-abre .aa-p { font-size: 14px; font-weight: normal; margin-top: 12px; opacity: .85; }
   /* destaque da alternativa certa quando a voz diz a letra */
   .alt.alvo { box-shadow: 0 0 0 3px #1c6fd1; border-color: #1c6fd1; }
   .alt.alvo:not(.certa):not(.errada) { background: #eaf3ff; }
@@ -307,7 +315,18 @@
       <div id="vozCel"></div>
     </div>
     <button class="grande-s" onclick="testarVoz()">🔊 Ouvir um teste</button>
+    <div class="bloco" id="alarmeBloco" style="display:none;margin-top:16px">
+      <h3>🔔 Alarme da véspera</h3>
+      <p>No <b>sábado, 19/12, às 7 da noite</b>, o celular apita e a voz avisa que a prova é amanhã.</p>
+      <button class="grande-s" onclick="testarAlarme()">🔔 Testar o alarme (toca em 1 minuto)</button>
+      <p class="pequeno" id="alarmeMsg"></p>
+    </div>
   </div>
+</div>
+
+<div class="aviso-abre" id="avisoAbre" onclick="fecharAviso()">
+  <div id="avisoTxt"></div>
+  <div class="aa-p"><span id="avisoBtn">🔊</span> · toque para fechar<span id="avisoDica"></span></div>
 </div>
 
 <!--QUESTOES-->
@@ -562,6 +581,7 @@ function pararVoz() {
   var b = el("ouvir"); if (b) b.textContent = "🔊 Ouvir";
   b = el("ouvirLic"); if (b) b.textContent = "🔊 Ouvir a explicação";
   focoTxt = null;   // o destaque da alternativa certa fica até trocar de questão
+  if (avisoAberto) setTimeout(fecharAviso, 1200);
 }
 // t = texto (legenda), fr = fim de cada frase, ah = arquivo gravado, tp = início de cada frase no arquivo
 function tocar(t, fr, ah, tp, idBotao, idDica) {
@@ -801,9 +821,50 @@ carregar();
   el("sobreApp").textContent = "As " + QUESTOES.length + " questões são de " + orgs.length + " provas de porteiro feitas pela FACAPE (" + orgs.join("; ") +
     "), com a resposta do gabarito oficial definitivo. Algumas têm o texto adaptado e as imagens descritas. O conteúdo para estudar tem " + LICOES.length + " assuntos.";
 })();
+// ---------- ao abrir: aviso piscando com quantos dias faltam (a voz fala e o aviso some) ----------
+var avisoAberto = false, avisoTimer = null;
+function avisoAbertura() {
+  var n = diasParaProva(); if (n < 0) return;
+  var t = n === 0 ? "🎯 Hoje é o dia da prova!" : n === 1 ? "⏰ Falta só 1 dia!<small>A prova é amanhã, " + PROVA.texto + ".</small>"
+        : "⏰ Faltam " + n + " dias para a prova!<small>A prova é " + PROVA.texto + ".</small>";
+  el("avisoTxt").innerHTML = t;
+  el("avisoAbre").className = "aviso-abre on"; avisoAberto = true;
+  var av = AVISOS[n];
+  if (av) tocar(av.t, av.fr, av.ah, av.tp, "avisoBtn", "avisoDica");
+  avisoTimer = setTimeout(fecharAviso, av ? 25000 : 6000);   // se a voz não vier, some sozinho
+}
+function fecharAviso() {
+  if (!avisoAberto) return;
+  avisoAberto = false; if (avisoTimer) { clearTimeout(avisoTimer); avisoTimer = null; }
+  if (fala && fala.botao === "avisoBtn") pararVoz();
+  var a = el("avisoAbre"); a.className = "aviso-abre on some";
+  setTimeout(function () { if (!avisoAberto) a.className = "aviso-abre"; }, 650);
+}
+
+// ---------- alarme da véspera (precisa da casca 4.2: Android.alarme) ----------
+var ALARME_TIT = "⏰ Amanhã é a prova!";
+var ALARME_TXT = "A prova é amanhã, " + PROVA.texto + ". Os portões abrem às 8h e fecham às 9h. Confira o local no cartão de inscrição, separe o documento com foto e durma cedo. Boa sorte!";
+function temAlarme() { return !!(A && A.alarme); }
+function agendarAlarmes() {
+  if (!temAlarme()) return;
+  var q = new Date(PROVA.ano, PROVA.mes - 1, PROVA.dia - 1, 19, 0, 0).getTime();
+  try { if (q > Date.now()) A.alarme("prova", q, ALARME_TIT, ALARME_TXT); } catch (e) {}
+  el("alarmeBloco").style.display = "block";
+  // primeira vez com a casca nova: um teste 1 minuto depois de abrir, para ver como fica
+  if (!dados.testeAlarme && q > Date.now()) { dados.testeAlarme = 1; salvar(); testarAlarme(true); }
+}
+function testarAlarme(auto) {
+  if (!temAlarme()) return;
+  try { A.alarme("teste", Date.now() + 60000, "🔔 Teste do alarme da prova", "Assim vai tocar no sábado, 19/12, às 7 da noite. " + ALARME_TXT); } catch (e) {}
+  var h = new Date(Date.now() + 60000);
+  el("alarmeMsg").textContent = (auto ? "Teste automático: " : "") + "o alarme de teste vai tocar às " + h.getHours() + ":" + ("0" + h.getMinutes()).slice(-2) + ". Pode bloquear o celular.";
+}
+
 aplicarVozCelular();
 el("versao").textContent = "versão " + VERSAO_APP + " · " + QUESTOES.length + " questões · " + LICOES.length + " assuntos";
 mostrarInicio();
+agendarAlarmes();
+setTimeout(avisoAbertura, 400);
 </script>
 </body>
 </html>

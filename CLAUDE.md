@@ -10,7 +10,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   A versão nova vale na PRÓXIMA vez que o app for aberto. O CDN do raw pode levar ~5 min para servir a versão nova.
 - O app só aceita o arquivo se tiver `<!--PORTEIRO-APP-->` e `<!--FIM-APP-->` (não remova esses marcadores).
 - O histórico (acertos, erros, último resultado por questão) fica no celular (SharedPreferences, chave `s`)
-  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}, pos:{disciplina:"idLicao:n"|"fim"}, vel, vozTipo:"google"|"celular", vozCel}`
+  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}, pos:{disciplina:"idLicao:n"|"fim"}, vel, vozTipo:"google"|"celular", vozCel, testeAlarme}`
   ou faça migração compatível; os `id` das questões e das lições não devem mudar. "Zerar" apaga só ac/er/ult.
 - Tudo de tela, funções e questões muda só com push em `main`. APK novo só para recurso nativo novo
   (permissão Android, notificação, câmera etc.).
@@ -25,6 +25,14 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   listas na ordem `ORDEM` (Específicos primeiro, com destaque `FOCO`) e, no "Sobre", resolver a prova começando por ela.
   Regras do edital conferidas no Diário Oficial de Petrolina: itens 8.9 (menos de 50 pontos elimina) e 8.10 (zerar disciplina
   elimina); desempate mudou na Retificação 01 (Edital 082/2026, 01/12/2026): mais velho primeiro, depois O.D. das disciplinas.
+- Ao abrir: aviso vermelho piscando "Faltam N dias para a prova" (`avisoAbertura()`), a voz fala `AVISOS[n]`
+  (textos em `fonte/avisos.py`, gravados como as outras falas) e o aviso some quando a voz termina.
+- Alarme da véspera (casca 4.2): o JS chama `Android.alarme("prova", sábado 19/12 19h, título, texto)` a cada abertura;
+  `Alarme.smali` (BroadcastReceiver) agenda com `setAlarmClock`, reagenda depois de reiniciar o celular (BOOT_COMPLETED)
+  e, na hora, mostra notificação no canal `alarme_prova` com som `res/raw/alarme.mp3` ("pi pi pi" + voz de `avisos.ALARME`,
+  montado por `fonte/som_alarme.py`), repetindo até abrir (FLAG_INSISTENT), some em 10 min. Teste: botão na tela
+  "Voz e velocidade" (toca em 1 minuto) e um teste automático na 1ª abertura com a casca nova (`dados.testeAlarme`).
+  O som do canal não muda depois de criado: se trocar o som, trocar o id do canal.
 - `fonte/questoes_src.py` – banco de questões; `exp` é o texto lido em voz alta (TTS do Android).
 - `fonte/questoes_extra.py` – por cima do banco: `TEXTO` (imagem da prova descrita: 1ª linha entre colchetes),
   `IMG` (desenho de `DESENHOS`) e `EXP` (explicação falada em tom de professor, com passo a passo,
@@ -38,7 +46,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
 - `fonte/build.py` – gera `app.html` (publicado) e `android/assets/index.html` (cópia dentro do APK).
 - `android/` – fonte da casca (smali + manifest, montado com Apktool). Ponte JS → `window.Android`:
   `falar(t)`, `parar()`, `falando()`, `estado()` (voz: <0 = sem pt-BR, -99 = carregando), `vozes()`, `usarVoz(n)`, `velocidade(f)` (4.0),
-  `salvar(s)`, `carregar()`, `tela(bool)` (true = fora do menu; o botão voltar chama `voltar()`).
+  `salvar(s)`, `carregar()`, `tela(bool)` (true = fora do menu; o botão voltar chama `voltar()`), `alarme(id, ms, título, texto)` (4.2).
 
 ## Voz (áudio)
 - Texto falado = `fala` das lições e `EXP` das questões. Tom: professor amigável, leve, com humor, frases curtas.
@@ -49,6 +57,8 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
 - Voz do Google (Chirp 3 HD, voz em `fonte/voz.txt`): o build gera `tts/roteiro.json` (hash `ah` por texto).
   A rede do Claude NÃO chega no Google: grava-se no Cloud Shell do Gil (projeto eduminicertificados, API já ativa):
   `curl -sL https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/tts/g.sh | bash`
+  (ou, para não pegar versão velha do CDN: baixar `tts/gerar.py` pelo commit e rodar `python3 gerar.py eduminicertificados 0 3 <commit>`;
+  a cota do Google é baixa: com 429 o script espera e tenta de novo)
   (digite o comando em pedaços curtos: o terminal trava com texto longo). Ele baixa `audios.zip` para ~/Downloads
   (pasta ligada ao Claude): extraia em `audio/` (mp3 por `ah`) e junte `novos.json` em `audio/indice.json`
   (`{ah: [início de cada frase em s]}`); o build marca `tp` e o app toca de raw.githubusercontent.

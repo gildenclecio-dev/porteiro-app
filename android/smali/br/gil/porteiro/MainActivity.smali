@@ -96,6 +96,25 @@
     :mostrar
     invoke-virtual {p0, v0}, Lbr/gil/porteiro/MainActivity;->setContentView(Landroid/view/View;)V
 
+    # Android 13+: pede permissao para mostrar notificacoes (o alarme da vespera da prova)
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v2, 0x21
+    if-lt v1, v2, :semperm
+    :try_start_p
+    const-string v1, "android.permission.POST_NOTIFICATIONS"
+    invoke-virtual {p0, v1}, Lbr/gil/porteiro/MainActivity;->checkSelfPermission(Ljava/lang/String;)I
+    move-result v2
+    if-eqz v2, :semperm
+    const/4 v2, 0x1
+    new-array v2, v2, [Ljava/lang/String;
+    const/4 v3, 0x0
+    aput-object v1, v2, v3
+    const/4 v3, 0x7
+    invoke-virtual {p0, v2, v3}, Lbr/gil/porteiro/MainActivity;->requestPermissions([Ljava/lang/String;I)V
+    :try_end_p
+    .catch Ljava/lang/Throwable; {:try_start_p .. :try_end_p} :semperm
+    :semperm
+
     # procura versao nova em segundo plano (entra na proxima abertura)
     new-instance v1, Ljava/lang/Thread;
     new-instance v2, Lbr/gil/porteiro/Atualizador;

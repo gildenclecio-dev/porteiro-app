@@ -267,3 +267,20 @@
     :fim
     return-void
 .end method
+
+# agenda o alarme (id "prova" ou "teste"); quando = milissegundos (Date.getTime() do JS)
+.method public alarme(Ljava/lang/String;DLjava/lang/String;Ljava/lang/String;)V
+    .locals 8
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lbr/gil/porteiro/Ponte;->act:Lbr/gil/porteiro/MainActivity;
+    if-eqz v0, :fim
+    double-to-long v4, p2
+    move-object v2, v0
+    move-object v3, p1
+    move-object v6, p4
+    move-object v7, p5
+    invoke-static/range {v2 .. v7}, Lbr/gil/porteiro/Alarme;->agendar(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)V
+    :fim
+    return-void
+.end method
