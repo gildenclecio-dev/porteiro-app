@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Porteiro</title>
+<title>Prova Portaria</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: #f2f4f7; color: #16202c; font-family: Roboto, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.45; }
@@ -173,7 +173,7 @@
 <div id="inicio" class="tela on">
   <div class="capa">
     <div class="capa-ic">🔑</div>
-    <div><div class="capa-t">Porteiro</div><div class="capa-s">Agente de Portaria · Petrolina</div></div>
+    <div><div class="capa-t">Prova Portaria</div><div class="capa-s">Agente de Portaria · Petrolina</div></div>
   </div>
   <div class="conteudo">
     <button class="mega azul" onclick="abrirQuestoes()"><span>✍️</span>Responder questões</button>
@@ -821,7 +821,7 @@ function escolherVozCel(nome, testar) {
   abrirVoz();
   if (testar) { var g = dados.vozTipo; dados.vozTipo = "celular"; pararVoz(); tocar(TESTE, null, null, null, "ouvirLic", "dicaLic"); dados.vozTipo = g; }
 }
-var TESTE = "Olá! Eu sou a voz do aplicativo do porteiro. Bora estudar? Prometo que vai ser leve e divertido.";
+var TESTE = "Olá! Eu sou a voz do aplicativo Prova Portaria. Bora estudar? Prometo que vai ser leve e divertido.";
 function testarVoz() { pararVoz(); tocar(TESTE, null, null, null, "ouvirLic", "dicaLic"); }
 function aplicarVozCelular() {   // escolhe a melhor voz do celular (ou a que a pessoa escolheu) quando o leitor ficar pronto
   if (!A || !A.vozes) return;

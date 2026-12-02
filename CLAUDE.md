@@ -1,6 +1,7 @@
 # porteiro-app
 
-App Android de questões para o cargo de Agente de Portaria/Porteiro (provas da banca FACAPE),
+App Android "Prova Portaria" (nome na tela do celular; ícone = foto do Gil com quepe e farda, fundo amarelo,
+ícone adaptável em `android/res/mipmap-*` + `mipmap-anydpi-v26`) de questões para o cargo de Agente de Portaria/Porteiro (provas da banca FACAPE),
 do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza sozinha a partir deste repositório.
 
 ## Como a atualização funciona

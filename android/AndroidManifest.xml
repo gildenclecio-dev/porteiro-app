@@ -6,7 +6,7 @@
             <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
     </queries>
-    <application android:label="Porteiro" android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <application android:label="Prova Portaria" android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name="br.gil.porteiro.MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|smallestScreenSize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
