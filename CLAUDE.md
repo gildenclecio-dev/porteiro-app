@@ -80,6 +80,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
 - A chave `porteiro.keystore` NÃO fica neste repositório (é público). Está no `porteiro-app-fonte.zip`
   da pasta Downloads do Gil (alias `porteiro`). Sem ela, o APK novo não instala por cima (teria que desinstalar e perder o histórico).
 - Aumentar `versionCode` em `android/apktool.yml`.
+- `doNotCompress` do apktool.yml precisa ter `mp3`: som de notificação comprimido dentro do APK não toca (só vibra).
 
 ## Regras de conteúdo
 - Respostas sempre conforme o gabarito definitivo oficial (rodar `conferir.py`).
