@@ -29,10 +29,13 @@
   .capa-t { font-size: 25px; font-weight: bold; line-height: 1.15; }
   .capa-s { font-size: 15px; opacity: .85; margin-top: 2px; }
   .mega { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 0 0 14px;
-          height: calc((100vh - 150px) / 2); min-height: 150px; max-height: 340px; border: 0; border-radius: 22px; color: #fff;
+          height: calc((100vh - 250px) / 2); min-height: 140px; max-height: 320px; border: 0; border-radius: 22px; color: #fff;
           font-size: 25px; font-weight: bold; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
   .mega span { font-size: 52px; line-height: 1; }
   .mega.azul { background: #1c3f6e; } .mega.verde { background: #1b7f2a; }
+  .foco-ce { display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 14px 16px; border: 3px solid #ffc61f; border-radius: 16px;
+             background: #fffbea; color: #3d2d00; font-size: 18px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  .foco-ce small { display: block; font-size: 15px; font-weight: normal; margin-top: 4px; color: #5c4400; }
   .contagem { margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: #fff3c4; color: #5c4400; font-size: 16px; text-align: center; }
   .linha { display: block; width: 100%; text-align: left; padding: 15px 16px; border: 0; border-radius: 14px; background: #fff; color: #1c3f6e;
            font-size: 17px; font-weight: bold; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
@@ -51,6 +54,10 @@
   .materia { display: flex; align-items: center; gap: 16px; width: 100%; margin: 0 0 14px; padding: 0 20px; height: 104px; border: 0; border-radius: 20px;
              color: #fff; font-size: 22px; font-weight: bold; text-align: left; box-shadow: 0 3px 8px rgba(0,0,0,.16); }
   .materia span { font-size: 40px; }
+  .materia small { display: block; font-size: 15px; font-weight: normal; margin-top: 4px; }
+  .materia.foco, .disc.foco { box-shadow: 0 0 0 4px #ffc61f, 0 3px 8px rgba(0,0,0,.16); }
+  .materia.foco { height: 124px; }
+  .tag-foco { display: block; margin-top: 6px; font-size: 15px; color: #7a5a00; font-weight: bold; }
   .m0 { background: #1c6fd1; } .m1 { background: #e07b00; } .m2 { background: #1b7f2a; }
 
   /* questão */
@@ -160,6 +167,7 @@
   <div class="conteudo">
     <button class="mega azul" onclick="abrirQuestoes()"><span>✍️</span>Responder questões</button>
     <button class="mega verde" onclick="abrirEstudar()"><span>📖</span>Estudar conteúdo</button>
+    <button class="foco-ce" onclick="estudar('Conhecimentos Específicos')">⭐ Foco: Conhecimentos Específicos ›<small>Valem metade da nota: cada acerto vale 5 pontos. Na prova, comece por eles.</small></button>
     <div class="contagem" id="contagem"></div>
     <button class="linha" onclick="ir('sobre')">ℹ️ Sobre a prova e o cargo ›</button>
     <button class="linha" style="margin-top:10px" onclick="abrirVoz()">🔊 Voz e velocidade ›</button>
@@ -201,7 +209,8 @@
         <tr class="total"><td>Total</td><td>30</td><td></td><td>100</td></tr>
       </table>
       <p>São <b>3 horas</b> de prova. Cada questão tem 5 alternativas (A a E) e só uma está certa.</p>
-      <p>⭐ <b>Conhecimentos Específicos vale metade da nota.</b> Vale a pena caprichar nela.</p>
+      <p>⭐ <b>Conhecimentos Específicos vale metade da nota.</b> O foco do estudo é ela.</p>
+      <p>🧭 <b>Na hora da prova, comece pelas 10 de Conhecimentos Específicos</b> (5 pontos cada). Depois faça Português (3 pontos cada) e, por último, Matemática (2 pontos cada).</p>
       <p>É eliminado quem fizer <b>menos de 50 pontos</b> (item 8.9) ou <b>zerar</b> alguma matéria (item 8.10). Não há outro mínimo por matéria: acertar metade de cada uma já dá os 50 pontos.</p>
       <p class="pequeno">Desempate (mudou na Retificação 01, Edital 082/2026): primeiro quem for <b>mais velho</b> no dia da prova; se continuar empatado, quem fez mais em Conhecimentos Específicos, depois Português, depois Matemática; por último, quem já foi jurado.</p>
     </div>
@@ -302,6 +311,8 @@
 var VERSAO_APP = "{{VERSAO}}";
 var PROVA = { ano: 2026, mes: 12, dia: 20, texto: "domingo, 20/12/2026" };
 var DISCS = ["Português", "Matemática", "Conhecimentos Específicos"];
+var ORDEM = ["Conhecimentos Específicos", "Português", "Matemática"];   // como mostrar nas listas: o foco vem primeiro
+var FOCO = "Conhecimentos Específicos";
 var INFO = {
   "Português": { curto: "Português", ic: "📝", peso: 3,
     cai: "Leitura de textos e imagens, funções e figuras de linguagem, conectivos, ortografia, acentuação, concordância, regência, crase, vozes e tempos verbais." },
@@ -369,11 +380,12 @@ function mostrarInicio() {
 // ---------- questões ----------
 function abrirQuestoes(msg) {
   var h = "";
-  var itens = [[null, "Todas as matérias"]].concat(DISCS.map(function (d) { return [d, INFO[d].ic + " " + d]; }));
+  var itens = [[null, "Todas as matérias"]].concat(ORDEM.map(function (d) { return [d, INFO[d].ic + " " + d]; }));
   itens.forEach(function (it) {
     var ds = it[0] ? [it[0]] : DISCS, ac = soma(dados.ac, ds), er = soma(dados.er, ds);
-    h += '<button class="disc" onclick="abrir(' + (it[0] ? "'" + it[0] + "'" : "null") + ')">' +
+    h += '<button class="disc' + (it[0] === FOCO ? ' foco' : '') + '" onclick="abrir(' + (it[0] ? "'" + it[0] + "'" : "null") + ')">' +
          '<span class="d-l1"><b>' + esc(it[1]) + '</b><span class="num"><span class="ok">✓ ' + ac + '</span> &nbsp;<span class="er">✗ ' + er + '</span></span></span>' +
+         (it[0] === FOCO ? '<span class="tag-foco">⭐ Foco: cada acerto vale 5 pontos</span>' : '') +
          ((ac + er) ? '<span class="barra"><i style="width:' + pct(ac, ac + er) + '%"></i></span>' : '') + '</button>';
   });
   var ne = qtdErradas();
@@ -653,8 +665,10 @@ function aplicarVozCelular() {   // escolhe a melhor voz do celular (ou a que a 
 // ---------- estudo: um cartão atrás do outro, continua de onde parou ----------
 function abrirEstudar() {
   var h = "";
-  DISCS.forEach(function (d, i) {
-    h += '<button class="materia m' + i + '" onclick="estudar(\'' + d + '\')"><span>' + INFO[d].ic + '</span>' + esc(d) + '</button>';
+  ORDEM.forEach(function (d) {
+    var foco = d === FOCO;
+    h += '<button class="materia m' + DISCS.indexOf(d) + (foco ? ' foco' : '') + '" onclick="estudar(\'' + d + '\')"><span>' + INFO[d].ic + '</span><div>' + esc(d) +
+         (foco ? '<small>⭐ Comece por aqui: vale metade da nota</small>' : '') + '</div></button>';
   });
   el("listaEst").innerHTML = h;
   ir("estudar");
@@ -776,7 +790,7 @@ function sairTelaCheia() {
 carregar();
 (function () {
   var h = "";
-  DISCS.forEach(function (d) { h += '<p><b>' + INFO[d].ic + ' ' + esc(d) + '</b> (peso ' + INFO[d].peso + '): ' + esc(INFO[d].cai) + '</p>'; });
+  ORDEM.forEach(function (d) { h += '<p><b>' + INFO[d].ic + ' ' + esc(d) + '</b> (peso ' + INFO[d].peso + '): ' + esc(INFO[d].cai) + '</p>'; });
   el("sobreCai").innerHTML = h;
   var orgs = [];
   QUESTOES.forEach(function (q) { if (orgs.indexOf(q.org) < 0) orgs.push(q.org); });
