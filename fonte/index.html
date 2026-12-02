@@ -356,7 +356,9 @@ function carregar() {
   try {
     var s = A ? A.carregar() : localStorage.getItem("dados");
     if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; dados.lic = d.lic || {}; dados.pos = d.pos || {};
-             dados.vel = d.vel; dados.vozTipo = d.vozTipo; dados.vozCel = d.vozCel; }
+             dados.vel = d.vel; dados.vozTipo = d.vozTipo; dados.vozCel = d.vozCel;
+             for (var k in d) if (!(k in dados)) dados[k] = d[k];   // guarda também o resto (ex.: testeAlarme), senão some ao reabrir
+    }
   } catch (e) {}
 }
 function salvar() {
