@@ -21,7 +21,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   questões, questão (botão "Pular" com confirmação no mesmo lugar do "Próxima"; "Ouvir" antes de responder),
   estudar (só os nomes das matérias), lição (cartões em sequência; continua de onde parou; no fim recomeça).
   Datas e dados do edital (078/2026) ficam no próprio index.html (`PROVA`, tela "Sobre").
-  Foco do estudo = Conhecimentos Específicos (peso 5, metade da nota): aviso amarelo no início (abre o estudo dela),
+  Foco do estudo = Conhecimentos Específicos (peso 5, metade da nota): aviso de alerta vermelho piscando no início (`.foco-ce`, abre o estudo dela),
   listas na ordem `ORDEM` (Específicos primeiro, com destaque `FOCO`) e, no "Sobre", resolver a prova começando por ela.
   Regras do edital conferidas no Diário Oficial de Petrolina: itens 8.9 (menos de 50 pontos elimina) e 8.10 (zerar disciplina
   elimina); desempate mudou na Retificação 01 (Edital 082/2026, 01/12/2026): mais velho primeiro, depois O.D. das disciplinas.

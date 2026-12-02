@@ -34,8 +34,12 @@
   .mega span { font-size: 52px; line-height: 1; }
   .mega.azul { background: #1c3f6e; } .mega.verde { background: #1b7f2a; }
   .foco-ce { display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 14px 16px; border: 3px solid #ffc61f; border-radius: 16px;
-             background: #fffbea; color: #3d2d00; font-size: 18px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
-  .foco-ce small { display: block; font-size: 15px; font-weight: normal; margin-top: 4px; color: #5c4400; }
+             background: #d62828; color: #fff; font-size: 18px; font-weight: bold; animation: alerta 1s ease-in-out infinite; }
+  .foco-ce small { display: block; font-size: 15px; font-weight: normal; margin-top: 4px; color: #fff; }
+  .foco-ce small b { font-weight: bold; }
+  @keyframes alerta {   /* pula e pisca: aviso de alerta */
+    0%, 100% { transform: translateY(0) scale(1); background: #d62828; box-shadow: 0 0 0 0 rgba(214, 40, 40, .55); }
+    50% { transform: translateY(-4px) scale(1.02); background: #ff3030; box-shadow: 0 0 0 9px rgba(214, 40, 40, 0); } }
   .contagem { margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: #fff3c4; color: #5c4400; font-size: 16px; text-align: center; }
   .linha { display: block; width: 100%; text-align: left; padding: 15px 16px; border: 0; border-radius: 14px; background: #fff; color: #1c3f6e;
            font-size: 17px; font-weight: bold; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
@@ -167,7 +171,7 @@
   <div class="conteudo">
     <button class="mega azul" onclick="abrirQuestoes()"><span>✍️</span>Responder questões</button>
     <button class="mega verde" onclick="abrirEstudar()"><span>📖</span>Estudar conteúdo</button>
-    <button class="foco-ce" onclick="estudar('Conhecimentos Específicos')">⭐ Foco: Conhecimentos Específicos ›<small>Valem metade da nota: cada acerto vale 5 pontos. Na prova, comece por eles.</small></button>
+    <button class="foco-ce" onclick="estudar('Conhecimentos Específicos')">🚨 Foco: Conhecimentos Específicos ›<small>Valem metade da nota: cada acerto vale 5 pontos. <b>Na prova, comece pelos Conhecimentos Específicos.</b></small></button>
     <div class="contagem" id="contagem"></div>
     <button class="linha" onclick="ir('sobre')">ℹ️ Sobre a prova e o cargo ›</button>
     <button class="linha" style="margin-top:10px" onclick="abrirVoz()">🔊 Voz e velocidade ›</button>
