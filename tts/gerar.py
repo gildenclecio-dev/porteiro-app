@@ -39,6 +39,7 @@ def sintetiza(texto):
                 return w.readframes(w.getnframes())          # PCM 16 bits mono 24 kHz
         except urllib.error.HTTPError as e:
             corpo_erro = e.read().decode("utf-8", "replace")
+            if e.code == 401: tok[1] = 0          # chave de acesso venceu: pega outra na próxima tentativa
             if not AVISOU[0]:
                 AVISOU[0] = 1; print("  Google respondeu", e.code, corpo_erro[:400].replace("\n", " "), flush=True)
             espera = min(90, 20 * (tentativa + 1)) if e.code == 429 else 3 + 3 * tentativa
