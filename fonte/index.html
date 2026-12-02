@@ -753,7 +753,7 @@ function tocarGravacao(ah, tp) {
     comecou = true;
     var tt = a.currentTime, i = 0;
     while (i + 1 < tp.length && tp[i + 1] <= tt) i++;
-    if (i !== f.i || el("legTxt").textContent !== f.partes[i]) { f.i = i; legenda(f.partes[i], "voz do Google"); }
+    if (i !== f.i || el("legTxt").textContent !== f.partes[i] || el("legQual").textContent !== "voz do Google") { f.i = i; legenda(f.partes[i], "voz do Google"); }
   };
   a.onended = function () { if (fala === f) pararVoz(); };
   a.onerror = function () { if (!comecou) trocar(); };
