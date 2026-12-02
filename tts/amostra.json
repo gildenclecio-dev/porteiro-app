@@ -1,7 +1,13 @@
 {
- "vozes": ["Kore", "Leda", "Charon", "Puck"],
+ "vozes": [
+  "Kore",
+  "Leda",
+  "Charon",
+  "Puck"
+ ],
  "textos": [
-  "Bora entender proporção? Calma, que é mais fácil do que parece, prometo! Imagina a padaria do seu bairro. Um pão custa um real. Se você leva três pães, paga três reais. Levou seis? Seis reais. Viu só? Dobrou o pão, dobrou o preço. Quando duas coisas crescem juntas, na mesma medida, a gente diz que elas são proporcionais. Guarda essa ideia aí, que ela é a base da famosa regra de três, que vem logo a seguir.",
-  "Agora, olha a pegadinha mais famosa das placas do Brasil! No cartaz está escrito: aluga-se equipamentos. Parece certinho, né? Pois não é! Faz o teste comigo: troca por são alugados. Equipamentos são alugados. Percebeu? Equipamentos está no plural, então o verbo também tem que ir pro plural: alugam-se equipamentos. Quando o verbo não combina com quem ele se refere, o nome disso é erro de concordância verbal. Então, sem medo de errar: a resposta certa é a letra A."
+  "Agora a proporção. Calma, que é mais fácil do que parece, prometo! Imagina a padaria do seu bairro. Um pão custa um real. Se você leva três pães, paga três reais. Levou seis? Seis reais. Viu só? Dobrou o pão, dobrou o preço. Quando duas coisas crescem juntas, na mesma medida, a gente diz que elas são proporcionais. Guarda essa ideia, que ela é a base da famosa regra de três, logo a seguir.",
+  "Olha a pegadinha mais famosa das placas do Brasil! No cartaz está escrito: aluga-se equipamentos. Parece certinho, né? Pois não é! Faz o teste comigo: troca por são alugados. Equipamentos são alugados. Percebeu? Equipamentos está no plural, então o verbo também tem que ir pro plural: alugam-se equipamentos. Quando o verbo não combina com quem ele se refere, o nome disso é erro de concordância verbal. Então, sem medo de errar: a resposta certa é a letra A.",
+  "Tabela pedindo o total de alunos. Os números: 88, 75, 75, 70 e 55. Soma de dois em dois pra não errar: 88 mais 75, 163. Setenta e cinco mais setenta, 145. Junta: 308. Mais cinquenta e cinco: 363 alunos. Escola cheia! A resposta certa é a letra bê."
  ]
 }
