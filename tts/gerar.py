@@ -10,7 +10,8 @@ AVISOU = [0]
 FIOS = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].strip() else 2   # pedidos ao mesmo tempo
 PROJ = sys.argv[1] if len(sys.argv) > 1 else "eduminicertificados"
 LIMITE = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else 0          # 0 = tudo
-RAW = "https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/"
+REF = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4].strip() else "main"   # commit exato (o CDN do raw demora a atualizar a main)
+RAW = "https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/" + REF + "/"
 def baixa(c):
     return json.load(urllib.request.urlopen(RAW + c + "?t=" + str(int(time.time()))))
 rot = baixa("tts/roteiro.json")

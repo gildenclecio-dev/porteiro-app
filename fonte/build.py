@@ -73,6 +73,16 @@ for l in LIC:
     for c in l["cartoes"]:
         c["fr"], c["ah"], tp = prepara(c["fala"])
         if tp: c["tp"] = tp
+# falas curtas: contagem ao abrir o app e o alarme da véspera (o alarme vai como som dentro do APK)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import avisos
+AV = {}
+for n, t in avisos.CONTAGEM.items():
+    fr_, ah_, tp_ = prepara(t)
+    AV[n] = {"t": t, "fr": fr_, "ah": ah_}
+    if tp_: AV[n]["tp"] = tp_
+ALARME_AH = prepara(avisos.ALARME)[1]
+open(os.path.join(RAIZ, "tts", "alarme_ah.txt"), "w").write(ALARME_AH + "\n")
 vistos = set(); ROTEIRO = [r for r in ROTEIRO if not (r["ah"] in vistos or vistos.add(r["ah"]))]
 os.makedirs(os.path.join(RAIZ, "tts"), exist_ok=True)
 json.dump({"voz": VOZ, "itens": ROTEIRO}, open(os.path.join(RAIZ, "tts", "roteiro.json"), "w", encoding="utf-8"),
@@ -83,7 +93,7 @@ def js(v): return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 versao = open(os.path.join(FONTE, "versao.txt"), encoding="utf-8").read().strip()
 html = open(os.path.join(FONTE, "index.html"), encoding="utf-8").read()
 bloco = ("<script>\nvar QUESTOES = " + js(Q) + ";\nvar LICOES = " + js(LIC) +
-         ";\nvar DESENHOS = " + js(DES) + ";\n</script>")
+         ";\nvar DESENHOS = " + js(DES) + ";\nvar AVISOS = " + js(AV) + ";\n</script>")
 html = html.replace("{{VERSAO}}", versao).replace("<!--QUESTOES-->", bloco, 1)
 assert "<!--PORTEIRO-APP-->" in html and html.rstrip().endswith("<!--FIM-APP-->")
 
