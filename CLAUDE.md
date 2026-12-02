@@ -36,7 +36,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   `falar(t)`, `parar()`, `falando()`, `estado()` (voz: <0 = sem pt-BR, -99 = carregando), `vozes()`, `usarVoz(n)`, `velocidade(f)` (4.0),
   `salvar(s)`, `carregar()`, `tela(bool)` (true = fora do menu; o botão voltar chama `voltar()`).
 
-## Voz (áudio com legenda)
+## Voz (áudio)
 - Texto falado = `fala` das lições e `EXP` das questões. Tom: professor amigável, leve, com humor, frases curtas.
   A letra certa só no fim ("A resposta certa é a letra B."). Nada de símbolo, sigla estranha, "usa" (a voz lê USA),
   número colado em letra ("4a"); integrais em algarismos sem ponto, dinheiro e decimais por extenso.
