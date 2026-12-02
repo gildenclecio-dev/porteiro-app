@@ -1,0 +1,42 @@
+# porteiro-app
+
+App Android de questões para o cargo de Agente de Portaria/Porteiro (provas da banca FACAPE),
+do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza sozinha a partir deste repositório.
+
+## Como a atualização funciona
+- O celular abre a última versão guardada (instantâneo, funciona sem internet) e, em segundo plano,
+  baixa `app.html` de `https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/app.html`.
+  A versão nova vale na PRÓXIMA vez que o app for aberto. O CDN do raw pode levar ~5 min para servir a versão nova.
+- O app só aceita o arquivo se tiver `<!--PORTEIRO-APP-->` e `<!--FIM-APP-->` (não remova esses marcadores).
+- O histórico (acertos, erros, último resultado por questão) fica no celular (SharedPreferences, chave `s`)
+  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}}`
+  ou faça migração compatível; os `id` das questões não devem mudar.
+- Tudo de tela, funções e questões muda só com push em `main`. APK novo só para recurso nativo novo
+  (permissão Android, notificação, câmera etc.).
+
+## Estrutura
+- `fonte/index.html` – o app (HTML/CSS/JS em um arquivo). Placeholders: `{{VERSAO}}`, `<!--QUESTOES-->`.
+- `fonte/questoes_src.py` – banco de questões; `exp` é o texto lido em voz alta (TTS do Android).
+- `fonte/conferir.py` – confere cada resposta com o gabarito oficial definitivo.
+- `fonte/versao.txt` – versão mostrada no rodapé do menu. Aumente a cada publicação.
+- `fonte/build.py` – gera `app.html` (publicado) e `android/assets/index.html` (cópia dentro do APK).
+- `android/` – fonte da casca (smali + manifest, montado com Apktool). Ponte JS → `window.Android`:
+  `falar(t)`, `parar()`, `falando()`, `estado()` (voz: <0 = sem pt-BR, -99 = carregando),
+  `salvar(s)`, `carregar()`, `tela(bool)` (true = fora do menu; o botão voltar chama `voltar()`).
+
+## Publicar uma mudança
+1. Editar `fonte/…`, aumentar `fonte/versao.txt`.
+2. `python3 fonte/conferir.py && python3 fonte/build.py`
+3. Testar `app.html` num navegador (sem `window.Android` ele usa localStorage e speechSynthesis).
+4. Commit e push em `main`.
+
+## APK (só quando a casca mudar)
+- Ferramentas: Apktool 2.10.0 e uber-apk-signer 1.3.0 (releases no GitHub). `apktool b android -o u.apk`, depois assinar.
+- A chave `porteiro.keystore` NÃO fica neste repositório (é público). Está no `porteiro-app-fonte.zip`
+  da pasta Downloads do Gil (alias `porteiro`). Sem ela, o APK novo não instala por cima (teria que desinstalar e perder o histórico).
+- Aumentar `versionCode` em `android/apktool.yml`.
+
+## Regras de conteúdo
+- Respostas sempre conforme o gabarito definitivo oficial (rodar `conferir.py`).
+- Textos de terceiros protegidos (letras de música, poemas, trechos de livros/autores) não são reproduzidos:
+  usar texto próprio equivalente, mesma resposta, `adapt=True`. Imagens viram descrição em texto.

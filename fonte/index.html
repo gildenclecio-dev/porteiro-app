@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--PORTEIRO-APP-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Porteiro</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; font-family: sans-serif; font-size: 17px; line-height: 1.45; }
+  .tela { display: none; padding: 16px 16px 40px; }
+  .tela.on { display: block; }
+  h1 { font-size: 20px; margin: 8px 0 18px; font-weight: bold; }
+  .disc { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px 14px; margin: 0 0 10px;
+          border: 1px solid #bbb; border-radius: 6px; background: #f6f6f6; font-size: 18px; color: #111; text-align: left; }
+  .disc:active { background: #e6e6e6; }
+  .num { font-size: 16px; white-space: nowrap; margin-left: 10px; }
+  .ok { color: #1b7f2a; } .er { color: #c0261c; }
+  .zerar { display: block; margin: 28px auto 0; background: none; border: 0; color: #999; font-size: 14px; }
+  .topo { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #555; margin-bottom: 6px; }
+  .voltar { background: none; border: 0; font-size: 15px; color: #555; padding: 4px 8px 4px 0; }
+  .origem { font-size: 13px; color: #777; margin-bottom: 8px; }
+  .aviso { color: #c0261c; font-size: 14px; margin-bottom: 8px; }
+  .texto { background: #f3f3f3; border-left: 3px solid #bbb; padding: 10px 12px; margin: 0 0 12px; white-space: pre-wrap; font-size: 16px; }
+  .enun { white-space: pre-wrap; margin: 0 0 14px; }
+  .alt { display: block; width: 100%; text-align: left; padding: 12px; margin: 0 0 8px; border: 1px solid #bbb; border-radius: 6px;
+         background: #fff; font-size: 16px; color: #111; line-height: 1.35; }
+  .alt b { margin-right: 6px; }
+  .alt.certa { background: #d9f2dd; border-color: #1b7f2a; }
+  .alt.errada { background: #f8d7d4; border-color: #c0261c; }
+  .resultado { font-size: 18px; font-weight: bold; margin: 14px 0 10px; }
+  .acoes { display: flex; gap: 10px; }
+  .acoes button { flex: 1; padding: 16px 8px; font-size: 17px; border-radius: 6px; border: 1px solid #888; background: #f6f6f6; color: #111; }
+  .acoes button.prox { background: #111; color: #fff; border-color: #111; }
+  .dica { font-size: 13px; color: #777; margin-top: 10px; }
+  .versao { text-align: center; font-size: 12px; color: #bbb; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div id="menu" class="tela on">
+  <h1>Questões – Porteiro</h1>
+  <div id="lista"></div>
+  <button class="zerar" id="zerar" onclick="zerar()">zerar contagem</button>
+  <div class="versao" id="versao"></div>
+</div>
+
+<div id="questao" class="tela">
+  <div class="topo">
+    <button class="voltar" onclick="voltar()">‹ voltar</button>
+    <span id="placar"></span>
+  </div>
+  <div class="origem" id="origem"></div>
+  <div class="aviso" id="aviso"></div>
+  <div class="texto" id="texto"></div>
+  <div class="enun" id="enun"></div>
+  <div id="alts"></div>
+  <div id="fim" style="display:none">
+    <div class="resultado" id="resultado"></div>
+    <div class="acoes">
+      <button id="ouvir" onclick="ouvir()">🔊 Ouvir</button>
+      <button class="prox" onclick="proxima()">Próxima ›</button>
+    </div>
+    <div class="dica" id="dica"></div>
+  </div>
+</div>
+
+<!--QUESTOES-->
+<script>
+var VERSAO_APP = "{{VERSAO}}";
+var DISCS = ["Português", "Matemática", "Conhecimentos Específicos"];
+var A = window.Android || null;
+var dados = { ac: {}, er: {}, ult: {} };   // acertos, erros por disciplina; último resultado por questão
+var filtro = null, baralho = [], atual = null, respondida = false, timer = null;
+
+function carregar() {
+  try {
+    var s = A ? A.carregar() : localStorage.getItem("dados");
+    if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; }
+  } catch (e) {}
+}
+function salvar() {
+  var s = JSON.stringify(dados);
+  try { if (A) A.salvar(s); else localStorage.setItem("dados", s); } catch (e) {}
+}
+function n(o, k) { return o[k] || 0; }
+function soma(o, ds) { var t = 0; for (var i = 0; i < ds.length; i++) t += n(o, ds[i]); return t; }
+function el(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function mostrarMenu() {
+  pararVoz();
+  var h = "";
+  var itens = [[null, "Todas"]].concat(DISCS.map(function (d) { return [d, d]; }));
+  itens.forEach(function (it) {
+    var ds = it[0] ? [it[0]] : DISCS;
+    h += '<button class="disc" onclick="abrir(' + (it[0] ? "'" + it[0] + "'" : "null") + ')"><span>' + esc(it[1]) +
+         '</span><span class="num"><span class="ok">✓ ' + soma(dados.ac, ds) + '</span> &nbsp; <span class="er">✗ ' + soma(dados.er, ds) + '</span></span></button>';
+  });
+  el("lista").innerHTML = h;
+  el("zerar").textContent = "zerar contagem";
+  el("menu").className = "tela on"; el("questao").className = "tela";
+  if (A) A.tela(false);
+  window.scrollTo(0, 0);
+}
+
+var zerarPedido = 0;
+function zerar() {
+  var agora = Date.now();
+  if (agora - zerarPedido < 4000) {
+    dados = { ac: {}, er: {}, ult: {} }; salvar(); zerarPedido = 0; mostrarMenu();
+  } else {
+    zerarPedido = agora; el("zerar").textContent = "toque de novo para zerar tudo";
+  }
+}
+
+function abrir(d) {
+  filtro = d; baralho = [];
+  el("menu").className = "tela"; el("questao").className = "tela on";
+  if (A) A.tela(true);
+  proxima();
+}
+
+function embaralhar() {
+  var pool = QUESTOES.filter(function (q) { return !filtro || q.disc === filtro; });
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  if (atual && pool.length > 1 && pool[pool.length - 1] === atual) { pool.unshift(pool.pop()); }
+  baralho = pool;
+}
+
+function placar() {
+  var ds = filtro ? [filtro] : DISCS;
+  el("placar").innerHTML = '<span class="ok">✓ ' + soma(dados.ac, ds) + '</span> &nbsp; <span class="er">✗ ' + soma(dados.er, ds) + '</span>';
+}
+
+function proxima() {
+  pararVoz();
+  if (!baralho.length) embaralhar();
+  atual = baralho.pop();
+  respondida = false;
+  var q = atual;
+  placar();
+  el("origem").textContent = q.disc + " · " + q.org + " · questão " + q.n + (q.adapt ? " (texto adaptado)" : "");
+  el("aviso").textContent = dados.ult[q.id] === "e" ? "Da última vez você errou esta." : "";
+  el("aviso").style.display = dados.ult[q.id] === "e" ? "block" : "none";
+  el("texto").style.display = q.texto ? "block" : "none";
+  el("texto").textContent = q.texto || "";
+  el("enun").textContent = q.enun;
+  var h = "";
+  for (var i = 0; i < 5; i++) {
+    var L = "ABCDE"[i];
+    h += '<button class="alt" id="alt' + L + '" onclick="responder(\'' + L + '\')"><b>' + L + ')</b>' + esc(q.alts[i]) + '</button>';
+  }
+  el("alts").innerHTML = h;
+  el("fim").style.display = "none";
+  window.scrollTo(0, 0);
+}
+
+function responder(L) {
+  if (respondida) return;
+  respondida = true;
+  var q = atual, certo = (L === q.resp);
+  el("alt" + q.resp).className = "alt certa";
+  if (!certo) el("alt" + L).className = "alt errada";
+  if (certo) dados.ac[q.disc] = n(dados.ac, q.disc) + 1; else dados.er[q.disc] = n(dados.er, q.disc) + 1;
+  dados.ult[q.id] = certo ? "c" : "e";
+  salvar();
+  placar();
+  el("resultado").innerHTML = certo ? '<span class="ok">Certo! Resposta: ' + q.resp + '</span>'
+                                    : '<span class="er">Errado. Resposta: ' + q.resp + '</span>';
+  el("ouvir").textContent = "🔊 Ouvir";
+  el("dica").textContent = "";
+  el("fim").style.display = "block";
+  setTimeout(function () { el("fim").scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
+}
+
+function falando() {
+  try { return A ? A.falando() : (window.speechSynthesis && speechSynthesis.speaking); } catch (e) { return false; }
+}
+function pararVoz() {
+  try { if (A) A.parar(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  if (timer) { clearInterval(timer); timer = null; }
+  var b = el("ouvir"); if (b) b.textContent = "🔊 Ouvir";
+}
+function ouvir() {
+  if (falando()) { pararVoz(); return; }
+  var t = atual.exp;
+  if (A) {
+    var st = A.estado();
+    if (st < 0) {
+      el("dica").textContent = st === -99 ? "O leitor de voz ainda está carregando, toque de novo em instantes."
+        : "Seu celular não tem a voz em português. Vá em Configurações › Idioma › Saída de texto para voz e instale Português (Brasil).";
+      if (st === -99) return;
+    }
+    A.falar(t);
+  } else if (window.speechSynthesis) {
+    var u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; speechSynthesis.speak(u);
+  }
+  el("ouvir").textContent = "■ Parar";
+  if (timer) clearInterval(timer);
+  var inicio = Date.now();
+  timer = setInterval(function () {
+    if (Date.now() - inicio > 1500 && !falando()) { clearInterval(timer); timer = null; el("ouvir").textContent = "🔊 Ouvir"; }
+  }, 400);
+}
+
+function voltar() { mostrarMenu(); }
+
+carregar();
+el("versao").textContent = "versão " + VERSAO_APP + " · " + QUESTOES.length + " questões";
+mostrarMenu();
+</script>
+</body>
+</html>
+<!--FIM-APP-->
