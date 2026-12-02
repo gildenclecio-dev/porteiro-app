@@ -47,12 +47,11 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   `curl -sL https://raw.githubusercontent.com/gildenclecio-dev/porteiro-app/main/tts/g.sh | bash`
   (digite o comando em pedaços curtos: o terminal trava com texto longo). Ele baixa `audios.zip` para ~/Downloads
   (pasta ligada ao Claude): extraia em `audio/` (mp3 por `ah`) e junte `novos.json` em `audio/indice.json`
-  (`{ah: [início de cada frase em s]}`); o build marca `tp` e o app toca de raw.githubusercontent com legenda.
-  Sem internet ou sem gravação: voz do celular, frase por frase, com legenda. Texto mudou = hash novo = regravar só ele.
-- Destaque na tela (`focar()` no index.html, chamado a cada frase da legenda): palavras de 5+ letras e números
-  (também falados por extenso: "setenta e cinco" acha 75) ganham marca-texto amarelo; rótulos dos desenhos SVG ficam laranja;
-  célula de tabela fica amarela; "letra B"/alternativa citada ganha borda azul (`.alvo`); a mãozinha 👉 fica na margem.
-  Palavras de ligação ficam fora (`PARADAS`); termo que aparece mais de 4 vezes na tela não é marcado.
+  (`{ah: [início de cada frase em s]}`); o build marca `tp` e o app toca de raw.githubusercontent.
+  Sem internet ou sem gravação: voz do celular, frase por frase. Texto mudou = hash novo = regravar só ele.
+- Sem legenda na tela e sem marca-texto nas palavras (o Gil achou que atrapalhava): `legenda()` só guarda a frase atual
+  e o botão mostra "⏳ Carregando..." / "■ Parar". O único destaque é a alternativa certa: quando a frase falada tem
+  "letra X" (na questão), `focar()` põe a borda azul `.alvo` nela e rola até ela; fica até trocar de questão.
 - Casca 4.0 (APK): `vozes()`, `usarVoz(nome)`, `velocidade(f)`, tela cheia de vídeo (`Cromo`), página com
   endereço https (o YouTube embutido exige; sem isso dá Erro 153). Na casca 3.0 o vídeo vira link.
 
