@@ -67,19 +67,29 @@ def tempos(pcm, frases):
     return ini
 def grava(item):
     # o texto inteiro de uma vez (entonação natural, como na amostra aprovada)
-    pcm = sintetiza(" ".join(item["frases"]))
+    try: pcm = sintetiza(" ".join(item["frases"]))
+    except Exception as e:
+        print("  FALHOU", item["ah"], str(e)[:100], flush=True); return item["ah"], None, None
     pcm += b"\x00\x00" * int(24000 * 0.3)
     tp = tempos(pcm, item["frases"])
     enc = lameenc.Encoder(); enc.set_bit_rate(48); enc.set_in_sample_rate(24000); enc.set_channels(1); enc.set_quality(2)
     mp3 = enc.encode(pcm) + enc.flush()
     return item["ah"], mp3, tp
-novos = {}
 os.makedirs("audio", exist_ok=True)
+# retoma: o que já foi gravado nesta máquina (audio/novos.json + mp3) não é gravado de novo
+try: novos = json.load(open("audio/novos.json"))["tempos"]
+except Exception: novos = {}
+novos = {ah: t for ah, t in novos.items() if os.path.exists("audio/" + ah + ".mp3")}
+itens = [i for i in itens if i["ah"] not in novos]
+print(f"retomando: {len(novos)} já gravados aqui, faltam {len(itens)}", flush=True)
+falhas = 0
 with cf.ThreadPoolExecutor(6) as ex:
-    for n, (ah, mp3, tempos) in enumerate(ex.map(grava, itens), 1):
-        open("audio/" + ah + ".mp3", "wb").write(mp3); novos[ah] = tempos
+    for n, (ah, mp3, inicios) in enumerate(ex.map(grava, itens), 1):
+        if mp3 is None: falhas += 1; continue
+        open("audio/" + ah + ".mp3", "wb").write(mp3); novos[ah] = inicios
+        json.dump({"voz": VOZ, "tempos": novos}, open("audio/novos.json", "w"))
         if n % 20 == 0 or n == len(itens): print(f"  {n}/{len(itens)} prontos", flush=True)
-json.dump({"voz": VOZ, "tempos": novos}, open("audio/novos.json", "w"))
+if falhas: print("ATENÇÃO:", falhas, "textos falharam; rode de novo para tentar só esses", flush=True)
 with zipfile.ZipFile("audios.zip", "w", zipfile.ZIP_STORED) as z:
     for ah in novos: z.write("audio/" + ah + ".mp3")
     z.write("audio/novos.json")
