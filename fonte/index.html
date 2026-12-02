@@ -13,6 +13,7 @@
   .tela.on { display: block; }
   .conteudo { padding: 14px 16px 40px; }
   .ok { color: #1b7f2a; } .er { color: #c0261c; }
+  button:active { transform: scale(.985); }
 
   /* barra do topo */
   .barra-topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px 6px 4px;
@@ -22,46 +23,44 @@
   .bt-dir { font-size: 16px; white-space: nowrap; }
   .barra-topo .ok { color: #9ff0aa; } .barra-topo .er { color: #ffb1aa; }
 
-  /* início */
-  .capa { background: #1c3f6e; color: #fff; padding: 26px 18px 22px; border-radius: 0 0 22px 22px; display: flex; gap: 14px; align-items: center; }
-  .capa-ic { width: 58px; height: 58px; flex: none; border-radius: 16px; background: #ffc61f; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-  .capa-t { font-size: 23px; font-weight: bold; line-height: 1.2; }
-  .capa-s { font-size: 15px; opacity: .9; margin-top: 3px; }
-  .contagem { margin: 14px 0 4px; padding: 10px 14px; border-radius: 12px; background: #fff3c4; color: #5c4400; font-size: 16px; }
-  .contagem b { color: #3d2d00; }
-  .intro { margin: 12px 0 14px; font-size: 17px; color: #2b3a4a; }
-  .grande { display: flex; gap: 14px; align-items: flex-start; width: 100%; text-align: left; margin: 0 0 12px; padding: 16px; border: 0; border-radius: 16px;
-            background: #fff; color: #16202c; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 18px; }
-  .grande:active, .disc:active, .lic:active, .grande-s:active { transform: scale(.985); }
-  .g-ic { width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 27px; }
-  .g-tx { flex: 1; min-width: 0; }
-  .g-tx b { display: block; font-size: 20px; }
-  .g-tx small { display: block; font-size: 15px; color: #56616e; margin-top: 2px; }
-  .estudar .g-ic { background: #e3f1e5; } .treinar .g-ic { background: #e4ecf7; } .sobre .g-ic { background: #fff3c4; }
-  .estudar b { color: #1b6a27; } .treinar b { color: #1c3f6e; }
-  .barra { display: block; height: 8px; border-radius: 4px; background: #e6e9ee; margin: 9px 0 3px; overflow: hidden; }
-  .barra i { display: block; height: 100%; background: #1b7f2a; border-radius: 4px; }
-  .treinar .barra i, .disc.q .barra i { background: #1c6fd1; }
-  .passos { background: #fff; border-radius: 16px; padding: 14px 16px 6px; margin-top: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 16px; }
-  .passos ol { margin: 6px 0 8px; padding-left: 22px; } .passos li { margin-bottom: 4px; }
-  .rodape { text-align: center; font-size: 13px; color: #8a94a0; margin-top: 22px; }
+  /* início: só o título e dois botões grandes */
+  .capa { background: #1c3f6e; color: #fff; padding: 22px 18px 20px; border-radius: 0 0 22px 22px; display: flex; gap: 14px; align-items: center; }
+  .capa-ic { width: 54px; height: 54px; flex: none; border-radius: 15px; background: #ffc61f; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .capa-t { font-size: 25px; font-weight: bold; line-height: 1.15; }
+  .capa-s { font-size: 15px; opacity: .85; margin-top: 2px; }
+  .mega { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 0 0 14px;
+          height: calc((100vh - 150px) / 2); min-height: 150px; max-height: 340px; border: 0; border-radius: 22px; color: #fff;
+          font-size: 25px; font-weight: bold; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .mega span { font-size: 52px; line-height: 1; }
+  .mega.azul { background: #1c3f6e; } .mega.verde { background: #1b7f2a; }
+  .contagem { margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: #fff3c4; color: #5c4400; font-size: 16px; text-align: center; }
+  .linha { display: block; width: 100%; text-align: left; padding: 15px 16px; border: 0; border-radius: 14px; background: #fff; color: #1c3f6e;
+           font-size: 17px; font-weight: bold; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .rodape { text-align: center; font-size: 13px; color: #8a94a0; margin-top: 20px; }
 
   /* listas de matérias */
-  .disc { display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 14px 16px; border: 0; border-radius: 14px; background: #fff;
-          color: #16202c; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 18px; }
+  .disc { display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 16px; border: 0; border-radius: 14px; background: #fff;
+          color: #16202c; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 19px; }
   .d-l1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .d-l1 b { font-size: 19px; }
   .num { font-size: 16px; white-space: nowrap; }
-  .d-l2 { display: block; font-size: 15px; color: #56616e; margin-top: 4px; }
-  .selo { display: inline-block; margin-top: 7px; padding: 2px 10px; border-radius: 10px; background: #fff3c4; color: #5c4400; font-size: 13px; font-weight: bold; }
+  .barra { display: block; height: 8px; border-radius: 4px; background: #e6e9ee; margin: 10px 0 0; overflow: hidden; }
+  .barra i { display: block; height: 100%; background: #1c6fd1; border-radius: 4px; }
   .refazer { display: block; width: 100%; margin: 4px 0 12px; padding: 15px; border-radius: 14px; border: 2px solid #c0261c; background: #fff; color: #c0261c; font-size: 18px; font-weight: bold; }
   .zerar { display: block; margin: 22px auto 0; background: none; border: 0; color: #8a94a0; font-size: 14px; padding: 10px; }
   .avisoQ { display: none; margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #e3f1e5; color: #1b5e20; font-size: 16px; }
+  .materia { display: flex; align-items: center; gap: 16px; width: 100%; margin: 0 0 14px; padding: 0 20px; height: 104px; border: 0; border-radius: 20px;
+             color: #fff; font-size: 22px; font-weight: bold; text-align: left; box-shadow: 0 3px 8px rgba(0,0,0,.16); }
+  .materia span { font-size: 40px; }
+  .m0 { background: #1c6fd1; } .m1 { background: #e07b00; } .m2 { background: #1b7f2a; }
 
-  /* questão (fluxo e áudio iguais aos de antes) */
+  /* questão */
   .origem { font-size: 13px; color: #6b7682; margin-bottom: 8px; }
   .aviso { color: #c0261c; font-size: 15px; font-weight: bold; margin-bottom: 8px; }
   .texto { background: #fff; border-left: 4px solid #9aa3ad; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; white-space: pre-wrap; font-size: 16px; }
+  .texto.cartaz { white-space: normal; border: 2px dashed #9aa3ad; border-left-width: 2px; border-radius: 12px; padding: 12px; }
+  .cartaz-rot { font-size: 13px; font-weight: bold; color: #6b7682; margin-bottom: 4px; }
+  .cartaz-desc { font-size: 15px; font-style: italic; color: #3c4855; margin-bottom: 8px; }
+  .cartaz-txt { background: #1c3f6e; color: #fff; border-radius: 8px; padding: 14px 12px; text-align: center; font-weight: bold; font-size: 17px; line-height: 1.4; }
   .enun { white-space: pre-wrap; margin: 0 0 14px; font-size: 18px; }
   .alt { display: block; width: 100%; text-align: left; padding: 13px 12px; margin: 0 0 9px; border: 1px solid #c3cad3; border-radius: 10px;
          background: #fff; font-size: 17px; color: #16202c; line-height: 1.35; }
@@ -69,30 +68,18 @@
   .alt.certa { background: #d9f2dd; border-color: #1b7f2a; }
   .alt.errada { background: #f8d7d4; border-color: #c0261c; }
   .resultado { font-size: 19px; font-weight: bold; margin: 14px 0 10px; }
-  .acoes { display: flex; gap: 10px; }
+  .acoes { display: flex; gap: 10px; margin-top: 6px; }
   .acoes button { flex: 1; padding: 16px 8px; font-size: 17px; border-radius: 12px; border: 1px solid #9aa3ad; background: #fff; color: #16202c; }
   .acoes button.prox { background: #1c3f6e; color: #fff; border-color: #1c3f6e; }
+  .acoes button.pular { background: #fff; color: #1c3f6e; border: 2px solid #1c3f6e; font-weight: bold; }
+  .acoes button.confirmar { background: #ffc61f; color: #3d2d00; border: 2px solid #e0a800; font-weight: bold; }
   .acoes button:disabled { visibility: hidden; }
-  .dica { font-size: 14px; color: #6b7682; margin-top: 10px; }
+  .dica { font-size: 14px; color: #6b7682; margin-top: 10px; min-height: 1em; }
+  .dica.forte { color: #8a5a00; font-weight: bold; font-size: 15px; }
 
-  /* estudo */
-  .lic { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; margin: 0 0 10px; padding: 13px 14px; border: 0; border-radius: 14px;
-         background: #fff; color: #16202c; box-shadow: 0 1px 4px rgba(0,0,0,.1); font-size: 17px; }
-  .lic-n { width: 36px; height: 36px; flex: none; border-radius: 50%; background: #e6e9ee; color: #1c3f6e; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 17px; }
-  .lic.feita .lic-n { background: #1b7f2a; color: #fff; }
-  .lic.prox { outline: 3px solid #ffc61f; }
-  .lic-t { flex: 1; min-width: 0; }
-  .lic-t b { display: block; font-size: 18px; }
-  .lic-t small { display: block; font-size: 14px; color: #6b7682; margin-top: 2px; }
-  .lic-t em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: bold; background: #ffc61f; color: #3d2d00; padding: 1px 9px; border-radius: 9px; }
-  .grande-s { display: block; width: 100%; text-align: center; margin: 0 0 10px; padding: 15px 12px; border-radius: 14px; border: 1px solid #c3cad3; background: #fff;
-              color: #16202c; font-size: 18px; font-weight: bold; }
-  .grande-s small { display: block; font-weight: normal; font-size: 14px; color: #6b7682; margin-top: 2px; }
-  .grande-s.prim { background: #1c3f6e; color: #fff; border-color: #1c3f6e; }
-  .grande-s.leve { font-weight: normal; color: #56616e; font-size: 16px; }
-  .segs { display: flex; gap: 5px; margin: 2px 0 14px; }
-  .segs i { flex: 1; height: 6px; border-radius: 3px; background: #d5dae1; }
-  .segs i.on { background: #1b7f2a; }
+  /* estudo contínuo */
+  .progresso { height: 6px; border-radius: 3px; background: #d5dae1; margin: 2px 0 14px; overflow: hidden; }
+  .progresso i { display: block; height: 100%; background: #1b7f2a; }
   .cartao { background: #fff; border-radius: 18px; padding: 16px 18px 18px; box-shadow: 0 1px 5px rgba(0,0,0,.1); margin-bottom: 14px; animation: entra .25s ease-out; }
   @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .lic-nome { font-size: 13px; color: #6b7682; text-transform: uppercase; letter-spacing: .03em; }
@@ -109,14 +96,14 @@
   .tab th, .tab td { border: 1px solid #d5dae1; padding: 6px 8px; text-align: left; }
   .tab th { background: #f2f4f7; }
   .btn-ouvir { display: block; width: 100%; padding: 15px; margin: 0 0 10px; border-radius: 12px; border: 2px solid #1c3f6e; background: #fff; color: #1c3f6e; font-size: 18px; font-weight: bold; }
-  .fim-lic { text-align: center; padding: 8px 0 14px; }
-  .fim-ok { width: 70px; height: 70px; margin: 0 auto 8px; border-radius: 50%; background: #1b7f2a; color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; }
-  .fim-lic h2 { margin: 0 0 4px; color: #1b7f2a; }
-  .fim-lic p { margin: 0; color: #56616e; }
-  .video { display: flex; gap: 12px; align-items: center; margin-top: 6px; padding: 14px; border-radius: 14px; background: #fff0f0; color: #16202c; text-decoration: none; border: 1px solid #f3c4c4; }
-  .v-play { width: 46px; height: 46px; flex: none; border-radius: 12px; background: #e62117; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-  .video b { display: block; font-size: 17px; }
-  .video small { display: block; font-size: 14px; color: #56616e; }
+  .video { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #fff0f0; color: #16202c;
+           text-decoration: none; border: 1px solid #f3c4c4; font-size: 15px; }
+  .v-play { width: 36px; height: 36px; flex: none; border-radius: 10px; background: #e62117; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .fim-lic { text-align: center; padding: 10px 0 6px; }
+  .fim-ok { font-size: 54px; }
+  .fim-lic h2 { margin: 6px 0 6px; color: #1b7f2a; }
+  .fim-lic p { margin: 0 0 14px; color: #56616e; }
+  .grande-s { display: block; width: 100%; text-align: center; padding: 15px 12px; border-radius: 14px; border: 0; background: #1c3f6e; color: #fff; font-size: 18px; font-weight: bold; }
 
   /* sobre */
   .bloco { background: #fff; border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 17px; }
@@ -138,34 +125,13 @@
 <div id="inicio" class="tela on">
   <div class="capa">
     <div class="capa-ic">🔑</div>
-    <div>
-      <div class="capa-t">Porteiro · Estudo</div>
-      <div class="capa-s">Agente de Portaria da Educação de Petrolina</div>
-    </div>
+    <div><div class="capa-t">Porteiro</div><div class="capa-s">Agente de Portaria · Petrolina</div></div>
   </div>
   <div class="conteudo">
+    <button class="mega azul" onclick="abrirQuestoes()"><span>✍️</span>Responder questões</button>
+    <button class="mega verde" onclick="abrirEstudar()"><span>📖</span>Estudar conteúdo</button>
     <div class="contagem" id="contagem"></div>
-    <p class="intro">Este app ajuda você a se preparar para a prova de <b>Agente de Portaria</b> da seleção da Secretaria de Educação de Petrolina, feita pela banca <b>FACAPE</b>. Estude um pouco por dia: leia uma lição e depois treine as questões.</p>
-    <button class="grande estudar" onclick="abrirEstudar()">
-      <span class="g-ic">📖</span>
-      <span class="g-tx"><b>Estudar o conteúdo</b><small id="iniLic1"></small><span class="barra"><i id="iniLicBar"></i></span><small id="iniLic2"></small></span>
-    </button>
-    <button class="grande treinar" onclick="abrirQuestoes()">
-      <span class="g-ic">✍️</span>
-      <span class="g-tx"><b>Responder questões</b><small id="iniQ1"></small><span class="barra"><i id="iniQBar"></i></span><small id="iniQ2"></small></span>
-    </button>
-    <button class="grande sobre" onclick="ir('sobre')">
-      <span class="g-ic">ℹ️</span>
-      <span class="g-tx"><b>Sobre a prova e o cargo</b><small>O que o porteiro faz, o que cai na prova, pesos e datas</small></span>
-    </button>
-    <div class="passos">
-      <b>Como estudar</b>
-      <ol>
-        <li>Escolha uma matéria e leia uma lição (leva uns 2 minutos).</li>
-        <li>Treine as questões da mesma matéria.</li>
-        <li>Refaça as que errou até acertar.</li>
-      </ol>
-    </div>
+    <button class="linha" onclick="ir('sobre')">ℹ️ Sobre a prova e o cargo ›</button>
     <div class="rodape">App de estudo pessoal. Não é da FACAPE nem da Prefeitura.<br>Confira sempre o edital oficial no site da FACAPE.<br><span id="versao"></span></div>
   </div>
 </div>
@@ -227,7 +193,7 @@
     <div class="bloco">
       <h3>📱 Sobre este app</h3>
       <p id="sobreApp"></p>
-      <p>Seu histórico (acertos, erros e lições feitas) fica guardado só neste celular. Quando há internet, o app se atualiza sozinho.</p>
+      <p>Seu histórico (acertos, erros e onde parou no estudo) fica guardado só neste celular. Quando há internet, o app se atualiza sozinho.</p>
       <p class="pequeno">App de estudo pessoal. Não é da FACAPE nem da Prefeitura de Petrolina.</p>
     </div>
   </div>
@@ -238,7 +204,6 @@
   <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit">Responder questões</span></div>
   <div class="conteudo">
     <div class="avisoQ" id="avisoQ"></div>
-    <p class="intro">Toque numa matéria. As questões vêm misturadas. Depois de responder, toque em <b>🔊 Ouvir</b> para escutar a explicação.</p>
     <div id="listaQ"></div>
     <button class="zerar" id="zerar" onclick="zerar()">zerar contagem das questões</button>
   </div>
@@ -253,43 +218,30 @@
     <div class="texto" id="texto"></div>
     <div class="enun" id="enun"></div>
     <div id="alts"></div>
-    <div id="fim" style="display:none">
-      <div class="resultado" id="resultado"></div>
-      <div class="acoes">
-        <button id="ouvir" onclick="ouvir()">🔊 Ouvir</button>
-        <button class="prox" onclick="proxima()">Próxima ›</button>
-      </div>
-      <div class="dica" id="dica"></div>
+    <div class="resultado" id="resultado"></div>
+    <div class="acoes" id="acoesQ">
+      <button id="ouvir" onclick="ouvir()">🔊 Ouvir</button>
+      <button id="bQ" onclick="botaoQ()">Pular ›</button>
     </div>
+    <div class="dica" id="dica"></div>
   </div>
 </div>
 
 <!-- ============ ESTUDAR: escolher a matéria ============ -->
 <div id="estudar" class="tela">
-  <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit">Estudar o conteúdo</span></div>
-  <div class="conteudo">
-    <p class="intro">Lições bem curtas. Leia um cartão e passe para o próximo. Toque em <b>🔊 Ouvir</b> para escutar o cartão.</p>
-    <div id="listaEst"></div>
-  </div>
+  <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit">Estudar conteúdo</span></div>
+  <div class="conteudo"><div id="listaEst"></div></div>
 </div>
 
-<!-- ============ LIÇÕES de uma matéria ============ -->
-<div id="licoes" class="tela">
-  <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit" id="licoesTit"></span><span class="bt-dir" id="licoesConta"></span></div>
-  <div class="conteudo"><div id="listaLic"></div></div>
-</div>
-
-<!-- ============ LIÇÃO (cartões) ============ -->
+<!-- ============ ESTUDO (cartões, um atrás do outro) ============ -->
 <div id="licao" class="tela">
   <div class="barra-topo"><button class="voltar" onclick="voltar()">‹ Voltar</button><span class="bt-tit" id="licDisc"></span><span class="bt-dir" id="licPos"></span></div>
   <div class="conteudo">
-    <div class="segs" id="segs"></div>
+    <div class="progresso"><i id="licBarra"></i></div>
     <div class="cartao" id="cartao"></div>
-    <div id="licAcoes">
-      <button class="btn-ouvir" id="ouvirLic" onclick="ouvirCartao()">🔊 Ouvir</button>
-      <div class="acoes"><button id="bAnt" onclick="cartaoAnt()">‹ Anterior</button><button class="prox" id="bProx" onclick="cartaoProx()">Próximo ›</button></div>
-      <div class="dica" id="dicaLic"></div>
-    </div>
+    <button class="btn-ouvir" id="ouvirLic" onclick="ouvirCartao()">🔊 Ouvir a explicação</button>
+    <div class="acoes"><button id="bAnt" onclick="cartaoAnt()">‹ Anterior</button><button class="prox" id="bProx" onclick="cartaoProx()">Próximo ›</button></div>
+    <div class="dica" id="dicaLic"></div>
   </div>
 </div>
 
@@ -299,24 +251,25 @@ var VERSAO_APP = "{{VERSAO}}";
 var PROVA = { ano: 2026, mes: 12, dia: 20, texto: "domingo, 20/12/2026" };
 var DISCS = ["Português", "Matemática", "Conhecimentos Específicos"];
 var INFO = {
-  "Português": { curto: "Português", ic: "📝", peso: 3, pts: 30,
+  "Português": { curto: "Português", ic: "📝", peso: 3,
     cai: "Leitura de textos e imagens, funções e figuras de linguagem, conectivos, ortografia, acentuação, concordância, regência, crase, vozes e tempos verbais." },
-  "Matemática": { curto: "Matemática", ic: "🔢", peso: 2, pts: 20,
+  "Matemática": { curto: "Matemática", ic: "🔢", peso: 2,
     cai: "Contas do dia a dia, frações, regra de três, porcentagem, juros simples, tabelas e gráficos, MMC e MDC, equações do 1º e do 2º grau." },
-  "Conhecimentos Específicos": { curto: "Conhec. Específicos", ic: "🛡️", peso: 5, pts: 50,
+  "Conhecimentos Específicos": { curto: "Conhec. Específicos", ic: "🛡️", peso: 5,
     cai: "O trabalho do porteiro: segurança da escola, controle de entrada e saída, ronda, chaves, EPI e EPC, incêndio, primeiros socorros, postura e relações humanas." }
 };
 var ERRADAS = "*erradas";
 var A = window.Android || null;
-var dados = { ac: {}, er: {}, ult: {}, lic: {} };   // acertos e erros por disciplina; último resultado por questão; lições feitas
+// acertos e erros por disciplina; último resultado por questão; lições concluídas; onde parou no estudo
+var dados = { ac: {}, er: {}, ult: {}, lic: {}, pos: {} };
 var filtro = null, baralho = [], atual = null, respondida = false, timer = null;
-var telaAtual = "inicio", discLic = null, licAtual = null, cartaoN = 0;
-var TELAS = ["inicio", "sobre", "questoes", "questao", "estudar", "licoes", "licao"];
+var telaAtual = "inicio", discEst = null, idx = 0, SEQ = {};
+var TELAS = ["inicio", "sobre", "questoes", "questao", "estudar", "licao"];
 
 function carregar() {
   try {
     var s = A ? A.carregar() : localStorage.getItem("dados");
-    if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; dados.lic = d.lic || {}; }
+    if (s) { var d = JSON.parse(s); dados.ac = d.ac || {}; dados.er = d.er || {}; dados.ult = d.ult || {}; dados.lic = d.lic || {}; dados.pos = d.pos || {}; }
   } catch (e) {}
 }
 function salvar() {
@@ -328,11 +281,8 @@ function soma(o, ds) { var t = 0; for (var i = 0; i < ds.length; i++) t += n(o, 
 function el(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
-function qtdQ(d) { var t = 0; QUESTOES.forEach(function (q) { if (!d || q.disc === d) t++; }); return t; }
 function qtdErradas() { var t = 0; QUESTOES.forEach(function (q) { if (dados.ult[q.id] === "e") t++; }); return t; }
 function licoesDe(d) { return LICOES.filter(function (l) { return l.disc === d; }); }
-function feita(l) { return !!dados.lic[l.id]; }
-function nFeitas(ls) { var t = 0; ls.forEach(function (l) { if (feita(l)) t++; }); return t; }
 
 // ---------- navegação ----------
 function ir(t) {
@@ -344,8 +294,7 @@ function ir(t) {
 }
 function voltar() {   // também é chamada pelo botão voltar do Android
   if (telaAtual === "questao") abrirQuestoes();
-  else if (telaAtual === "licao") abrirLicoes(licAtual ? licAtual.disc : discLic);
-  else if (telaAtual === "licoes") abrirEstudar();
+  else if (telaAtual === "licao") abrirEstudar();
   else mostrarInicio();
 }
 
@@ -357,37 +306,20 @@ function diasParaProva() {
 function mostrarInicio() {
   var f = diasParaProva(), c = el("contagem");
   c.style.display = f < 0 ? "none" : "block";
-  c.innerHTML = "📅 Prova: <b>" + PROVA.texto + "</b><br>" +
-    (f > 1 ? "Faltam <b>" + f + " dias</b>. Dá tempo de estudar!" : f === 1 ? "<b>É amanhã!</b> Descanse e durma cedo." : "<b>É hoje! Boa prova!</b>");
-  var feitas = nFeitas(LICOES);
-  el("iniLic1").textContent = LICOES.length + " lições curtas, com desenho e áudio";
-  el("iniLicBar").style.width = pct(feitas, LICOES.length) + "%";
-  var prox = null;
-  for (var i = 0; i < LICOES.length && !prox; i++) if (!feita(LICOES[i])) prox = LICOES[i];
-  el("iniLic2").textContent = feitas + " de " + LICOES.length + " feitas" + (feitas && prox ? " · próxima: " + prox.titulo : "");
-  var ac = soma(dados.ac, DISCS), er = soma(dados.er, DISCS);
-  el("iniQ1").textContent = QUESTOES.length + " questões de provas anteriores da FACAPE";
-  el("iniQBar").style.width = pct(ac, ac + er) + "%";
-  el("iniQ2").innerHTML = (ac + er) ? '<span class="ok">✓ ' + ac + (ac === 1 ? ' acerto' : ' acertos') + '</span> &nbsp; <span class="er">✗ ' + er + (er === 1 ? ' erro' : ' erros') +
-                                      '</span> &nbsp; (' + pct(ac, ac + er) + '% de acerto)'
-                                    : "Você ainda não respondeu nenhuma.";
+  c.innerHTML = "📅 Prova: <b>" + PROVA.texto + "</b>" +
+    (f > 1 ? " · faltam <b>" + f + " dias</b>" : f === 1 ? " · <b>é amanhã!</b>" : " · <b>é hoje! Boa prova!</b>");
   ir("inicio");
 }
 
 // ---------- questões ----------
 function abrirQuestoes(msg) {
-  var h = "", ds;
-  var itens = [[null, "Todas as matérias", "Misturadas, como na prova"]].concat(DISCS.map(function (d) {
-    return [d, INFO[d].ic + " " + d, "Na prova: 10 questões, peso " + INFO[d].peso + " (" + INFO[d].pts + " pontos)"];
-  }));
+  var h = "";
+  var itens = [[null, "Todas as matérias"]].concat(DISCS.map(function (d) { return [d, INFO[d].ic + " " + d]; }));
   itens.forEach(function (it) {
-    ds = it[0] ? [it[0]] : DISCS;
-    var ac = soma(dados.ac, ds), er = soma(dados.er, ds);
-    h += '<button class="disc q" onclick="abrir(' + (it[0] ? "'" + it[0] + "'" : "null") + ')">' +
+    var ds = it[0] ? [it[0]] : DISCS, ac = soma(dados.ac, ds), er = soma(dados.er, ds);
+    h += '<button class="disc" onclick="abrir(' + (it[0] ? "'" + it[0] + "'" : "null") + ')">' +
          '<span class="d-l1"><b>' + esc(it[1]) + '</b><span class="num"><span class="ok">✓ ' + ac + '</span> &nbsp;<span class="er">✗ ' + er + '</span></span></span>' +
-         '<span class="d-l2">' + qtdQ(it[0]) + ' questões no app · ' + esc(it[2]) + '</span>' +
-         ((ac + er) ? '<span class="barra"><i style="width:' + pct(ac, ac + er) + '%"></i></span><span class="d-l2">' + pct(ac, ac + er) + '% de acerto</span>' : '') +
-         '</button>';
+         ((ac + er) ? '<span class="barra"><i style="width:' + pct(ac, ac + er) + '%"></i></span>' : '') + '</button>';
   });
   var ne = qtdErradas();
   if (ne) h += '<button class="refazer" onclick="abrir(ERRADAS)">↺ Refazer as que errei (' + ne + ')</button>';
@@ -429,8 +361,45 @@ function placar() {
   el("placar").innerHTML = '<span class="ok">✓ ' + soma(dados.ac, ds) + '</span> &nbsp;<span class="er">✗ ' + soma(dados.er, ds) + '</span>';
 }
 
+function mostrarTexto(q) {
+  var t = q.texto || "", box = el("texto"), m = /^\[([^\]]*)\]\s*/.exec(t);
+  if (!t && !q.img) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  if (m || q.img) {
+    var resto = (m ? t.slice(m[0].length) : t).replace(/^\s+|\s+$/g, "");
+    var h = '<div class="cartaz-rot">🖼️ Na prova, aqui aparece uma imagem:</div>';
+    if (m) h += '<div class="cartaz-desc">' + esc(m[1]) + '</div>';
+    if (q.img && DESENHOS[q.img]) h += '<div class="desenho">' + DESENHOS[q.img] + '</div>';
+    if (resto) h += '<div class="cartaz-txt">' + esc(resto).replace(/\n/g, "<br>") + '</div>';
+    box.className = "texto cartaz"; box.innerHTML = h;
+  } else {
+    box.className = "texto"; box.textContent = t;
+  }
+}
+
+var pularPedido = 0, pularTimer = null;
+function estadoBotaoQ() {
+  var b = el("bQ");
+  if (respondida) { b.className = "prox"; b.textContent = "Próxima ›"; }
+  else if (pularPedido) { b.className = "confirmar"; b.textContent = "Pular mesmo? Toque de novo"; }
+  else { b.className = "pular"; b.textContent = "Pular ›"; }
+}
+function botaoQ() {   // mesmo botão: "Pular" (com confirmação) antes de responder, "Próxima" depois
+  if (respondida) { proxima(); return; }
+  if (pularPedido && Date.now() - pularPedido < 5000) { proxima(); return; }
+  pularPedido = Date.now();
+  el("dica").className = "dica forte";
+  el("dica").textContent = "Você ainda não respondeu esta questão. Para pular, toque de novo no mesmo botão.";
+  estadoBotaoQ();
+  if (pularTimer) clearTimeout(pularTimer);
+  pularTimer = setTimeout(function () {
+    if (pularPedido && !respondida) { pularPedido = 0; el("dica").textContent = ""; el("dica").className = "dica"; estadoBotaoQ(); }
+  }, 5000);
+}
+
 function proxima() {
   pararVoz();
+  pularPedido = 0; if (pularTimer) { clearTimeout(pularTimer); pularTimer = null; }
   if (!baralho.length) embaralhar();
   if (!baralho.length) { abrirQuestoes("Muito bem! Você já acertou todas as questões que tinha errado."); return; }
   atual = baralho.pop();
@@ -440,8 +409,7 @@ function proxima() {
   el("origem").textContent = q.disc + " · " + q.org + " · questão " + q.n + (q.adapt ? " (texto adaptado)" : "");
   el("aviso").textContent = dados.ult[q.id] === "e" ? "Da última vez você errou esta." : "";
   el("aviso").style.display = dados.ult[q.id] === "e" ? "block" : "none";
-  el("texto").style.display = q.texto ? "block" : "none";
-  el("texto").textContent = q.texto || "";
+  mostrarTexto(q);
   el("enun").textContent = q.enun;
   var h = "";
   for (var i = 0; i < 5; i++) {
@@ -449,13 +417,15 @@ function proxima() {
     h += '<button class="alt" id="alt' + L + '" onclick="responder(\'' + L + '\')"><b>' + L + ')</b>' + esc(q.alts[i]) + '</button>';
   }
   el("alts").innerHTML = h;
-  el("fim").style.display = "none";
+  el("resultado").innerHTML = ""; el("resultado").style.display = "none";
+  el("dica").textContent = ""; el("dica").className = "dica";
+  estadoBotaoQ();
   window.scrollTo(0, 0);
 }
 
 function responder(L) {
   if (respondida) return;
-  respondida = true;
+  respondida = true; pularPedido = 0;
   var q = atual, certo = (L === q.resp);
   el("alt" + q.resp).className = "alt certa";
   if (!certo) el("alt" + L).className = "alt errada";
@@ -463,22 +433,29 @@ function responder(L) {
   dados.ult[q.id] = certo ? "c" : "e";
   salvar();
   placar();
+  el("resultado").style.display = "block";
   el("resultado").innerHTML = certo ? '<span class="ok">Certo! Resposta: ' + q.resp + '</span>'
                                     : '<span class="er">Errado. Resposta: ' + q.resp + '</span>';
-  el("ouvir").textContent = "🔊 Ouvir";
-  el("dica").textContent = "";
-  el("fim").style.display = "block";
-  setTimeout(function () { el("fim").scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
+  el("dica").textContent = ""; el("dica").className = "dica";
+  estadoBotaoQ();
+  setTimeout(function () { el("acoesQ").scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
 }
 
-// ---------- voz (o mesmo leitor das questões) ----------
+// explicação falada: a letra certa só aparece no fim (quem tocar sem querer não ouve a resposta logo de cara)
+function falaQuestao(q) {
+  var m = /^Resposta: letra ([A-E])\.\s*/.exec(q.exp);
+  return m ? q.exp.slice(m[0].length) + " Portanto, a resposta certa é a letra " + m[1] + "." : q.exp;
+}
+
+// ---------- voz ----------
 function falando() {
   try { return A ? A.falando() : (window.speechSynthesis && speechSynthesis.speaking); } catch (e) { return false; }
 }
 function pararVoz() {
   try { if (A) A.parar(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   if (timer) { clearInterval(timer); timer = null; }
-  ["ouvir", "ouvirLic"].forEach(function (id) { var b = el(id); if (b) b.textContent = "🔊 Ouvir"; });
+  var b = el("ouvir"); if (b) b.textContent = "🔊 Ouvir";
+  b = el("ouvirLic"); if (b) b.textContent = "🔊 Ouvir a explicação";
 }
 function tocar(t, idBotao, idDica) {
   if (falando()) { pararVoz(); return; }
@@ -497,120 +474,92 @@ function tocar(t, idBotao, idDica) {
   if (timer) clearInterval(timer);
   var inicio = Date.now();
   timer = setInterval(function () {
-    if (Date.now() - inicio > 1500 && !falando()) { clearInterval(timer); timer = null; el(idBotao).textContent = "🔊 Ouvir"; }
+    if (Date.now() - inicio > 1500 && !falando()) { pararVoz(); }
   }, 400);
 }
-function ouvir() { tocar(atual.exp, "ouvir", "dica"); }
+function ouvir() { if (atual) tocar(falaQuestao(atual), "ouvir", "dica"); }
 
-// ---------- estudo ----------
+// ---------- estudo: um cartão atrás do outro, continua de onde parou ----------
 function abrirEstudar() {
   var h = "";
-  DISCS.forEach(function (d) {
-    var ls = licoesDe(d), f = nFeitas(ls);
-    h += '<button class="disc" onclick="abrirLicoes(\'' + d + '\')">' +
-         '<span class="d-l1"><b>' + INFO[d].ic + ' ' + esc(d) + '</b><span class="num">' + f + ' de ' + ls.length + '</span></span>' +
-         '<span class="d-l2">' + esc(INFO[d].cai) + '</span>' +
-         (INFO[d].pts === 50 ? '<span class="selo">⭐ vale metade da nota</span>' : '') +
-         '<span class="barra"><i style="width:' + pct(f, ls.length) + '%"></i></span></button>';
+  DISCS.forEach(function (d, i) {
+    h += '<button class="materia m' + i + '" onclick="estudar(\'' + d + '\')"><span>' + INFO[d].ic + '</span>' + esc(d) + '</button>';
   });
   el("listaEst").innerHTML = h;
   ir("estudar");
 }
-
-function abrirLicoes(d) {
-  discLic = d;
-  var ls = licoesDe(d), prox = null, h = "";
-  for (var i = 0; i < ls.length && !prox; i++) if (!feita(ls[i])) prox = ls[i];
-  el("licoesTit").textContent = INFO[d].curto;
-  el("licoesConta").textContent = nFeitas(ls) + " de " + ls.length;
-  ls.forEach(function (l, i) {
-    var f = feita(l);
-    h += '<button class="lic' + (f ? ' feita' : '') + (l === prox ? ' prox' : '') + '" onclick="abrirLicao(\'' + l.id + '\')">' +
-         '<span class="lic-n">' + (f ? '✓' : (i + 1)) + '</span><span class="lic-t"><b>' + esc(l.titulo) + '</b>' +
-         '<small>' + esc(l.resumo) + ' · ' + l.cartoes.length + ' cartões</small>' + (l === prox ? '<em>continue daqui</em>' : '') + '</span></button>';
-  });
-  h += '<button class="grande-s prim" style="margin-top:8px" onclick="abrir(\'' + d + '\')">✍️ Treinar questões de ' + esc(INFO[d].curto) + '</button>';
-  el("listaLic").innerHTML = h;
-  ir("licoes");
+function seqDe(d) {
+  if (!SEQ[d]) {
+    var s = [];
+    licoesDe(d).forEach(function (l) { l.cartoes.forEach(function (c, i) { s.push({ l: l, i: i }); }); });
+    s.push({ fim: true });
+    SEQ[d] = s;
+  }
+  return SEQ[d];
 }
-
-function acharLicao(id) { for (var i = 0; i < LICOES.length; i++) if (LICOES[i].id === id) return LICOES[i]; return null; }
-function abrirLicao(id) {
-  licAtual = acharLicao(id); if (!licAtual) return;
-  cartaoN = 0;
-  el("licDisc").textContent = INFO[licAtual.disc].curto;
+function chave(it) { return it.fim ? "fim" : it.l.id + ":" + it.i; }
+function posSalva(d) {
+  var p = dados.pos[d], s = seqDe(d);
+  if (p) for (var i = 0; i < s.length; i++) if (chave(s[i]) === p) return i;
+  if (p && p.indexOf(":") > 0) {   // a lição mudou de tamanho: volta ao começo dela
+    var id = p.split(":")[0];
+    for (var j = 0; j < s.length; j++) if (s[j].l && s[j].l.id === id) return j;
+  }
+  return 0;
+}
+function estudar(d) {
+  discEst = d; idx = posSalva(d);
+  el("licDisc").textContent = INFO[d].curto;
   ir("licao");
   mostrarCartao();
-}
-function segmentos(ate) {
-  var h = "", tot = licAtual.cartoes.length;
-  for (var i = 0; i < tot; i++) h += '<i' + (i <= ate ? ' class="on"' : '') + '></i>';
-  el("segs").innerHTML = h;
 }
 function animar() { var c = el("cartao"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; }
 function mostrarCartao() {
   pararVoz();
-  var l = licAtual, c = l.cartoes[cartaoN], tot = l.cartoes.length;
-  el("licPos").textContent = (cartaoN + 1) + " de " + tot;
-  segmentos(cartaoN);
-  var h = '<div class="lic-nome">' + esc(l.titulo) + '</div><h2>' + esc(c.t) + '</h2>';
-  if (c.svg && DESENHOS[c.svg]) h += '<div class="desenho">' + DESENHOS[c.svg] + '</div>';
-  h += '<div class="lic-x">' + c.x + '</div>';
-  if (c.ex) h += '<div class="ex"><b>Exemplo</b>' + c.ex + '</div>';
-  if (c.dica) h += '<div class="dicaC"><b>💡 Dica</b>' + c.dica + '</div>';
+  var s = seqDe(discEst), it = s[idx], tot = s.length - 1;
+  dados.pos[discEst] = chave(it); salvar();
+  el("licPos").textContent = it.fim ? "fim" : (idx + 1) + " de " + tot;
+  el("licBarra").style.width = pct(it.fim ? tot : idx + 1, tot) + "%";
+  var h;
+  if (it.fim) {
+    h = '<div class="fim-lic"><div class="fim-ok">🎉</div><h2>Você chegou ao fim!</h2>' +
+        '<p>Viu todo o conteúdo de ' + esc(discEst) + '. Toque em “Começar de novo” para revisar.</p></div>' +
+        '<button class="grande-s" onclick="abrir(\'' + discEst + '\')">✍️ Treinar questões de ' + esc(INFO[discEst].curto) + '</button>';
+  } else {
+    var l = it.l, c = l.cartoes[it.i];
+    h = '<div class="lic-nome">' + esc(l.titulo) + ' · ' + (it.i + 1) + ' de ' + l.cartoes.length + '</div><h2>' + esc(c.t) + '</h2>';
+    if (c.svg && DESENHOS[c.svg]) h += '<div class="desenho">' + DESENHOS[c.svg] + '</div>';
+    h += '<div class="lic-x">' + c.x + '</div>';
+    if (c.ex) h += '<div class="ex"><b>Exemplo</b>' + c.ex + '</div>';
+    if (c.dica) h += '<div class="dicaC"><b>💡 Dica</b>' + c.dica + '</div>';
+    if (l.video && it.i === l.cartoes.length - 1)
+      h += '<a class="video" href="https://www.youtube.com/watch?v=' + encodeURIComponent(l.video.id) + '" target="_blank" rel="noopener">' +
+           '<span class="v-play">▶</span><span>Vídeo sobre este assunto (' + l.video.min + ' min, abre no YouTube)</span></a>';
+  }
   el("cartao").innerHTML = h;
   animar();
-  el("licAcoes").style.display = "block";
-  el("bAnt").disabled = cartaoN === 0;
-  el("bProx").textContent = cartaoN === tot - 1 ? "Concluir ✓" : "Próximo ›";
+  el("bAnt").disabled = idx === 0;
+  el("bProx").textContent = it.fim ? "Começar de novo ↺" : "Próximo ›";
   el("dicaLic").textContent = "";
   window.scrollTo(0, 0);
 }
 function cartaoProx() {
-  if (telaAtual !== "licao" || !licAtual) return;
-  var tot = licAtual.cartoes.length;
-  if (cartaoN >= tot) return;
-  if (cartaoN < tot - 1) { cartaoN++; mostrarCartao(); } else concluirLicao();
+  if (telaAtual !== "licao") return;
+  var s = seqDe(discEst), it = s[idx];
+  if (it.l && it.i === it.l.cartoes.length - 1) dados.lic[it.l.id] = 1;
+  idx = it.fim ? 0 : idx + 1;
+  mostrarCartao();
 }
 function cartaoAnt() {
-  if (telaAtual !== "licao" || !licAtual || cartaoN === 0) return;
-  cartaoN--; mostrarCartao();
+  if (telaAtual !== "licao" || idx === 0) return;
+  idx--; mostrarCartao();
 }
-function concluirLicao() {
-  pararVoz();
-  var l = licAtual, ls = licoesDe(l.disc), prox = ls[ls.indexOf(l) + 1] || null;
-  dados.lic[l.id] = 1; salvar();
-  cartaoN = l.cartoes.length;
-  segmentos(cartaoN);
-  el("licPos").textContent = "feita ✓";
-  var h = '<div class="fim-lic"><div class="fim-ok">✓</div><h2>Lição concluída!</h2><p>' + esc(l.titulo) + '</p></div>' +
-          '<button class="grande-s prim" onclick="abrir(\'' + l.disc + '\')">✍️ Treinar questões de ' + esc(INFO[l.disc].curto) + '</button>';
-  h += prox ? '<button class="grande-s" onclick="abrirLicao(\'' + prox.id + '\')">Próxima lição ›<small>' + esc(prox.titulo) + '</small></button>'
-            : '<button class="grande-s" onclick="voltar()">Voltar às lições</button>';
-  h += '<button class="grande-s leve" onclick="cartaoN=0;mostrarCartao()">↺ Ver esta lição de novo</button>';
-  if (l.video) h += '<a class="video" href="https://www.youtube.com/watch?v=' + encodeURIComponent(l.video.id) + '" target="_blank" rel="noopener">' +
-                    '<span class="v-play">▶</span><span><b>Quer ver um vídeo sobre isso?</b><small>' + esc(l.video.titulo) + ' · ' + esc(l.video.canal) +
-                    ' · ' + l.video.min + ' min</small><small>Abre no YouTube (precisa de internet)</small></span></a>';
-  el("cartao").innerHTML = h;
-  animar();
-  el("licAcoes").style.display = "none";
-  window.scrollTo(0, 0);
+function ouvirCartao() {
+  var it = seqDe(discEst)[idx];
+  var t = it.fim ? "Parabéns! Você chegou ao fim de todo o conteúdo de " + discEst + ". Agora, o melhor jeito de fixar é treinar as questões. Quando quiser revisar, toque em começar de novo."
+                 : it.l.cartoes[it.i].fala;
+  tocar(t, "ouvirLic", "dicaLic");
 }
-function limpar(h) {
-  var d = document.createElement("div");
-  d.innerHTML = String(h).replace(/<li>/g, " ").replace(/<\/li>/g, ". ").replace(/<br\s*\/?>/g, ". ").replace(/<\/t[dh]>/g, ", ").replace(/<\/tr>/g, ". ");
-  return (d.textContent || "").replace(/\.\.\./g, "…").replace(/\s*→\s*/g, ": ").replace(/\s=\s/g, ": ").replace(/\s\+\s/g, " mais ")
-    .replace(/([.;:!?,…])\s*\./g, "$1").replace(/\s+/g, " ").trim();
-}
-function falaCartao(c) {
-  if (c.fala) return c.fala;
-  function pt(s) { return /[.!?…:]$/.test(s) ? s : s + "."; }
-  var s = pt(c.t) + " " + pt(limpar(c.x));
-  if (c.ex) s += " Exemplo: " + pt(limpar(c.ex));
-  if (c.dica) s += " Dica: " + pt(limpar(c.dica));
-  return s;
-}
-function ouvirCartao() { if (licAtual && cartaoN < licAtual.cartoes.length) tocar(falaCartao(licAtual.cartoes[cartaoN]), "ouvirLic", "dicaLic"); }
 
 // arrastar o dedo para o lado também troca de cartão
 (function () {
@@ -631,9 +580,9 @@ carregar();
   var orgs = [];
   QUESTOES.forEach(function (q) { if (orgs.indexOf(q.org) < 0) orgs.push(q.org); });
   el("sobreApp").textContent = "As " + QUESTOES.length + " questões são de " + orgs.length + " provas de porteiro feitas pela FACAPE (" + orgs.join("; ") +
-    "), com a resposta do gabarito oficial definitivo. Algumas têm o texto adaptado. São " + LICOES.length + " lições para estudar.";
+    "), com a resposta do gabarito oficial definitivo. Algumas têm o texto adaptado e as imagens descritas. O conteúdo para estudar tem " + LICOES.length + " assuntos.";
 })();
-el("versao").textContent = "versão " + VERSAO_APP + " · " + QUESTOES.length + " questões · " + LICOES.length + " lições";
+el("versao").textContent = "versão " + VERSAO_APP + " · " + QUESTOES.length + " questões · " + LICOES.length + " assuntos";
 mostrarInicio();
 </script>
 </body>

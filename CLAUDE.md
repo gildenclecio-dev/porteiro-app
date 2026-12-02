@@ -9,18 +9,24 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   A versão nova vale na PRÓXIMA vez que o app for aberto. O CDN do raw pode levar ~5 min para servir a versão nova.
 - O app só aceita o arquivo se tiver `<!--PORTEIRO-APP-->` e `<!--FIM-APP-->` (não remova esses marcadores).
 - O histórico (acertos, erros, último resultado por questão) fica no celular (SharedPreferences, chave `s`)
-  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}}`
+  e NÃO é apagado por atualizações. Mantenha o formato `{ac:{disciplina:n}, er:{...}, ult:{id:"c"|"e"}, lic:{idLicao:1}, pos:{disciplina:"idLicao:n"|"fim"}}`
   ou faça migração compatível; os `id` das questões e das lições não devem mudar. "Zerar" apaga só ac/er/ult.
 - Tudo de tela, funções e questões muda só com push em `main`. APK novo só para recurso nativo novo
   (permissão Android, notificação, câmera etc.).
 
 ## Estrutura
 - `fonte/index.html` – o app (HTML/CSS/JS em um arquivo). Placeholders: `{{VERSAO}}`, `<!--QUESTOES-->`
-  (o build injeta `QUESTOES`, `LICOES` e `DESENHOS`). Telas: início, sobre, questões, questão, estudar, lições, lição.
+  (o build injeta `QUESTOES`, `LICOES` e `DESENHOS`). Telas: início (só título e 2 botões; info mais abaixo), sobre,
+  questões, questão (botão "Pular" com confirmação no mesmo lugar do "Próxima"; "Ouvir" antes de responder),
+  estudar (só os nomes das matérias), lição (cartões em sequência; continua de onde parou; no fim recomeça).
   Datas e dados do edital (078/2026) ficam no próprio index.html (`PROVA`, tela "Sobre").
 - `fonte/questoes_src.py` – banco de questões; `exp` é o texto lido em voz alta (TTS do Android).
+- `fonte/questoes_extra.py` – por cima do banco: `TEXTO` (imagem da prova descrita: 1ª linha entre colchetes),
+  `IMG` (desenho de `DESENHOS`) e `EXP` (explicação falada em tom de professor, com passo a passo,
+  dizendo a letra certa só no FIM, porque o áudio pode ser tocado antes de responder).
 - `fonte/licoes_src.py` – seção "Estudar": lições curtas em cartões (texto simples, exemplo, dica, desenho SVG
-  feito em código em `DESENHOS`, `fala` opcional para o leitor de voz, link de vídeo do YouTube que abre fora do app).
+  feito em código em `DESENHOS`, `fala` obrigatória = aula falada em tom de professor, não a leitura da tela; link de vídeo
+  do YouTube que abre fora do app). Cada assunto começa explicando o que é; dicas de prova e passo a passo depois.
   Público: pessoa de 55 anos, nível fundamental → frases curtas, pouco texto por cartão.
 - `fonte/conferir.py` – confere cada resposta com o gabarito oficial definitivo.
 - `fonte/versao.txt` – versão mostrada no rodapé do menu. Aumente a cada publicação.
