@@ -852,8 +852,7 @@ function agendarAlarmes() {
   var q = new Date(PROVA.ano, PROVA.mes - 1, PROVA.dia - 1, 19, 0, 0).getTime();
   try { if (q > Date.now()) A.alarme("prova", q, ALARME_TIT, ALARME_TXT); } catch (e) {}
   el("alarmeBloco").style.display = "block";
-  // primeira vez com a casca nova: um teste 1 minuto depois de abrir, para ver como fica
-  if (!dados.testeAlarme && q > Date.now()) { dados.testeAlarme = 1; salvar(); testarAlarme(true); }
+  // sem teste automático (o Gil já testou; repetia a cada abertura): teste só pelo botão em "Voz e velocidade"
 }
 function testarAlarme(auto) {
   if (!temAlarme()) return;

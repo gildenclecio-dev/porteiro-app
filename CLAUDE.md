@@ -31,7 +31,7 @@ do Gil. O APK instalado no celular é só uma "casca" (WebView) que se atualiza 
   `Alarme.smali` (BroadcastReceiver) agenda com `setAlarmClock`, reagenda depois de reiniciar o celular (BOOT_COMPLETED)
   e, na hora, mostra notificação no canal `alarme_prova` com som `res/raw/alarme.mp3` ("pi pi pi" + voz de `avisos.ALARME`,
   montado por `fonte/som_alarme.py`), repetindo até abrir (FLAG_INSISTENT), some em 10 min. Teste: botão na tela
-  "Voz e velocidade" (toca em 1 minuto) e um teste automático na 1ª abertura com a casca nova (`dados.testeAlarme`).
+  "Voz e velocidade" (toca em 1 minuto) (o teste automático na 1ª abertura foi tirado: repetia a cada abertura).
   O som do canal não muda depois de criado: se trocar o som, trocar o id do canal.
 - `fonte/questoes_src.py` – banco de questões; `exp` é o texto lido em voz alta (TTS do Android).
 - `fonte/questoes_extra.py` – por cima do banco: `TEXTO` (imagem da prova descrita: 1ª linha entre colchetes),
